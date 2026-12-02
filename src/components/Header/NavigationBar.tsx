@@ -57,18 +57,28 @@ export function PritcoHeader() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+          <nav
+            className="hidden items-center gap-8 border-0 outline-none lg:flex"
+            aria-label="Main navigation"
+          >
             {navItems.map((item) => (
               <Link
                 key={item.key}
                 href={item.href}
-                className={`py-2 text-[14px] transition-colors hover:text-[#BC0009] ${
+                aria-current={active === item.key ? "page" : undefined}
+                className={`relative inline-flex h-10 items-center rounded-sm text-[14px] transition-colors hover:text-[#BC0009] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BC0009] ${
                   active === item.key
                     ? "font-semibold text-[#BC0009]"
                     : "text-[#44464F]"
                 }`}
               >
                 {item.label}
+                {active === item.key && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-1 left-0 h-[3px] w-full rounded-full bg-[#BC0009]"
+                  />
+                )}
               </Link>
             ))}
           </nav>
@@ -103,13 +113,20 @@ export function PritcoHeader() {
                   key={item.key}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`py-2 text-[14px] ${
+                  aria-current={active === item.key ? "page" : undefined}
+                  className={`relative inline-flex w-fit items-center py-2 text-[14px] ${
                     active === item.key
                       ? "font-semibold text-[#BC0009]"
                       : "text-[#1B1B1F]"
                   }`}
                 >
                   {item.label}
+                  {active === item.key && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-1 left-0 h-0.5 w-full rounded-full bg-[#BC0009]"
+                    />
+                  )}
                 </Link>
               ))}
               <Link

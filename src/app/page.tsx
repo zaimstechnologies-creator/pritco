@@ -1,6 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import pritcoLogo from "@/components/assets/images/Pritco logo.png";
+import constructionImage from "@/components/assets/images/pipeline.jpg";
+import treatmentImage from "@/components/assets/images/treatment.jpg";
+import heroImage from "@/components/assets/images/hero.jpg";
 import { useState } from "react";
 import {
   FiArrowRight,
@@ -24,7 +29,7 @@ const services = [
     subtitle: "Civil Works, Welding & Pipeline Execution",
     description:
       "Site preparation, trenching and backfilling, civil protection, welding and NDT inspection, pipeline installation, and commissioning assistance.",
-    image: "/construction.jpg",
+    image: constructionImage,
     id: "construction",
   },
   {
@@ -32,7 +37,7 @@ const services = [
     subtitle: "Process Units & Pumping Stations",
     description:
       "Dehydration gas station construction, slug catcher installation, pigging and injection stations, and industrial wastewater treatment units.",
-    image: "/treatment.jpg",
+    image: treatmentImage,
     id: "treatment",
   },
 ];
@@ -96,25 +101,23 @@ export default function Home() {
 
       <header className="sticky top-0 z-40 border-b border-[#C5C6D0] bg-white">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a href="#top" aria-label="PRITCO Home" className="shrink-0">
+          <Link href="/" aria-label="PRITCO Home" className="shrink-0">
             <Image
-              src="/pritco-logo.png"
+              src={pritcoLogo}
               alt="PRITCO — Prioritize General Trading and Contracting"
-              width={170}
-              height={58}
               priority
-              className="h-14 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
             {[
-              ["Home", "#top"],
-              ["Contracting Services", "#services"],
-              ["About Us", "#process"],
-              ["Contact", "#contact"],
+              ["Home", "/"],
+              ["Contracting Services", "/services"],
+              ["About Us", "/about"],
+              ["Contact", "/contact"],
             ].map(([label, href], index) => (
-              <a
+              <Link
                 key={label}
                 href={href}
                 className={`text-[14px] py-2 transition-colors hover:text-[#BC0009] ${
@@ -122,17 +125,17 @@ export default function Home() {
                 }`}
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-3">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="hidden h-11 items-center justify-center rounded-sm bg-[#BC0009] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#E41F1B] sm:inline-flex"
             >
               Request a Quote
-            </a>
+            </Link>
             <button
               type="button"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -152,12 +155,12 @@ export default function Home() {
           >
             <div className="mx-auto flex max-w-7xl flex-col">
               {[
-                ["Home", "#top"],
-                ["Contracting Services", "#services"],
-                ["About Us", "#process"],
-                ["Contact", "#contact"],
+                ["Home", "/"],
+                ["Contracting Services", "/services"],
+                ["About Us", "/about"],
+                ["Contact", "/contact"],
               ].map(([label, href], index) => (
-                <a
+                <Link
                   key={label}
                   href={href}
                   onClick={() => setMenuOpen(false)}
@@ -166,15 +169,15 @@ export default function Home() {
                   }`}
                 >
                   {label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#contact"
+              <Link
+                href="/contact"
                 onClick={() => setMenuOpen(false)}
                 className="mt-2 inline-flex h-12 items-center justify-center rounded-sm bg-[#BC0009] px-5 text-[14px] text-white"
               >
                 Request a Quote
-              </a>
+              </Link>
             </div>
           </nav>
         )}
@@ -184,7 +187,7 @@ export default function Home() {
         <section className="relative overflow-hidden bg-[#001132] text-white">
           <div className="absolute inset-0">
             <Image
-              src="/pritco-hero.jpg"
+              src={heroImage}
               alt="PRITCO civil engineering and pipeline infrastructure in Turkey"
               fill
               priority
@@ -207,18 +210,18 @@ export default function Home() {
                 treatment stations, cathodic protection, and SCADA automation across Turkey.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="#contact"
+                <Link
+                  href="/contact"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-[#BC0009] px-6 text-[14px] text-white transition-colors hover:bg-[#E41F1B]"
                 >
                   Request a Contracting Quote
-                </a>
-                <a
-                  href="#services"
+                </Link>
+                <Link
+                  href="/services"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-[#D9E2FF] px-6 text-[14px] text-white transition-colors hover:bg-[#0B2553]"
                 >
                   Explore Our Services
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -228,7 +231,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4">
               {[
-                ["Since 2010", "PGT Global Engineering Heritage"],
+                ["Since 2010", "Global Engineering Heritage"],
                 ["4 Divisions", "Specialized Contracting Scopes"],
                 ["100%", "Dedicated to Contracting in Turkey"],
                 ["ISO & NDT", "Strict Quality & Safety Compliance"],
@@ -259,13 +262,13 @@ export default function Home() {
                   Turkey—from site preparation to final commissioning.
                 </p>
               </div>
-              <a
-                href="#process"
+              <Link
+                href="/services"
                 className="inline-flex items-center gap-2 self-start text-[14px] font-semibold text-[#001132] hover:text-[#BC0009] md:self-auto"
               >
                 View All Technical Scopes
                 <FiArrowRight aria-hidden="true" />
-              </a>
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
@@ -273,7 +276,7 @@ export default function Home() {
                 <a
                   key={service.title}
                   id={service.id}
-                  href="#contact"
+                  href="/services"
                   className="group flex h-full flex-col overflow-hidden rounded border border-[#C5C6D0] bg-white transition-colors hover:border-[#001132]"
                 >
                   <div className="h-56 overflow-hidden bg-[#EFEDF2]">
@@ -306,7 +309,7 @@ export default function Home() {
 
               <a
                 id="cathodic"
-                href="#contact"
+                href="/services"
                 className="group flex h-full flex-col justify-between gap-4 rounded border border-[#C5C6D0] bg-white p-6 transition-colors hover:border-[#001132]"
               >
                 <div className="flex flex-col gap-2">
@@ -336,7 +339,7 @@ export default function Home() {
 
               <a
                 id="scada"
-                href="#contact"
+                href="/services"
                 className="group flex h-full flex-col justify-between gap-4 rounded border border-[#C5C6D0] bg-white p-6 transition-colors hover:border-[#001132]"
               >
                 <div className="flex flex-col gap-2">
@@ -383,7 +386,7 @@ export default function Home() {
               </p>
               <div className="pt-2">
                 <a
-                  href="#contact"
+                  href="/services"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-[#001132] px-6 text-[14px] text-white transition-colors hover:bg-[#0B2553]"
                 >
                   <FiShield aria-hidden="true" />
@@ -423,13 +426,13 @@ export default function Home() {
                 in Istanbul for a rapid technical proposal.
               </p>
             </div>
-            <a
-              href="mailto:info@pritco.com.tr"
+            <Link
+              href="/contact"
               className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-sm bg-[#BC0009] px-6 text-[14px] text-white transition-colors hover:bg-[#E41F1B]"
             >
               Request a Quote Now
               <FiSend aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </section>
       </main>
@@ -446,18 +449,18 @@ export default function Home() {
           <div className="flex flex-col gap-3">
             <h3 className="text-[16px] font-semibold">Contracting Services</h3>
             <ul className="flex flex-col gap-2 text-[14px] leading-5 text-[#D9E2FF]">
-              <li><a href="#construction" className="hover:text-white">Engineering &amp; Construction</a></li>
-              <li><a href="#treatment" className="hover:text-white">Gas &amp; Water Treatment</a></li>
-              <li><a href="#cathodic" className="hover:text-white">Cathodic Protection</a></li>
-              <li><a href="#scada" className="hover:text-white">SCADA &amp; Automation</a></li>
+              <li><Link href="/services#construction" className="hover:text-white">Engineering &amp; Construction</Link></li>
+              <li><Link href="/services#treatment" className="hover:text-white">Gas &amp; Water Treatment</Link></li>
+              <li><Link href="/services#cathodic" className="hover:text-white">Cathodic Protection</Link></li>
+              <li><Link href="/services#scada" className="hover:text-white">SCADA &amp; Automation</Link></li>
             </ul>
           </div>
           <div className="flex flex-col gap-3">
             <h3 className="text-[16px] font-semibold">Company</h3>
             <ul className="flex flex-col gap-2 text-[14px] leading-5 text-[#D9E2FF]">
-              <li><a href="#top" className="hover:text-white">Home</a></li>
-              <li><a href="#process" className="hover:text-white">About Us</a></li>
-              <li><a href="#contact" className="hover:text-white">Request a Quote</a></li>
+              <li><Link href="/" className="hover:text-white">Home</Link></li>
+              <li><Link href="/about" className="hover:text-white">About Us</Link></li>
+              <li><Link href="/contact" className="hover:text-white">Request a Quote</Link></li>
             </ul>
           </div>
           <div className="flex flex-col gap-3">

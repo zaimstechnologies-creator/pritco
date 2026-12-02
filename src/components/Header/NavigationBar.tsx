@@ -1,0 +1,128 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { FiMail, FiMapPin, FiMenu, FiPhone, FiX } from "react-icons/fi";
+import pritcoLogo from "@/components/assets/images/Pritco logo.png";
+
+const navItems = [
+  { label: "Home", href: "/", key: "home" },
+  { label: "Contracting Services", href: "/services", key: "services" },
+  { label: "About Us", href: "/about", key: "about" },
+  { label: "Contact", href: "/contact", key: "contact" },
+] as const;
+
+export function PritcoHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const active = navItems.find((item) => item.href === pathname)?.key;
+
+  return (
+    <>
+      <div className="bg-[#0B2553] text-[#D9E2FF]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
+          <span className="flex items-center gap-1.5 text-[14px] leading-5">
+            <FiMapPin className="size-4" aria-hidden="true" />
+            Registered in Turkey — Industrial &amp; Civil Contracting
+          </span>
+          <div className="hidden items-center gap-6 tabular-nums sm:flex">
+            <a
+              href="tel:+902124001020"
+              className="flex items-center gap-1.5 text-[14px] leading-5 transition-colors hover:text-white"
+            >
+              <FiPhone className="size-4" aria-hidden="true" />
+              +90 212 400 10 20
+            </a>
+            <a
+              href="mailto:info@pritco.com.tr"
+              className="flex items-center gap-1.5 text-[14px] leading-5 transition-colors hover:text-white"
+            >
+              <FiMail className="size-4" aria-hidden="true" />
+              info@pritco.com.tr
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-40 border-b border-[#C5C6D0] bg-white">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link href="/" aria-label="PRITCO Home" className="shrink-0">
+            <Image
+              src={pritcoLogo}
+              alt="PRITCO"
+              priority
+              className="h-12 w-auto object-contain"
+            />
+          </Link>
+
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+            {navItems.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={`py-2 text-[14px] transition-colors hover:text-[#BC0009] ${
+                  active === item.key
+                    ? "font-semibold text-[#BC0009]"
+                    : "text-[#44464F]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/contact"
+              className="hidden h-11 items-center justify-center rounded-sm bg-[#BC0009] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#E41F1B] sm:inline-flex"
+            >
+              Request a Quote
+            </Link>
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+              className="inline-flex size-10 items-center justify-center rounded-sm border border-[#C5C6D0] bg-white text-[#1B1B1F] lg:hidden"
+            >
+              {menuOpen ? <FiX className="size-5" /> : <FiMenu className="size-5" />}
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <nav
+            className="border-t border-[#C5C6D0] bg-white px-4 py-4 lg:hidden"
+            aria-label="Mobile navigation"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col">
+              {navItems.map((item) => (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`py-2 text-[14px] ${
+                    active === item.key
+                      ? "font-semibold text-[#BC0009]"
+                      : "text-[#1B1B1F]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="mt-2 inline-flex h-12 items-center justify-center rounded-sm bg-[#BC0009] px-5 text-[14px] text-white"
+              >
+                Request a Quote
+              </Link>
+            </div>
+          </nav>
+        )}
+      </header>
+    </>
+  );
+}

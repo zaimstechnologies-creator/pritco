@@ -1,23 +1,14 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import pritcoLogo from "@/components/assets/images/Pritco logo.png";
 import constructionImage from "@/components/assets/images/pipeline.jpg";
 import treatmentImage from "@/components/assets/images/treatment.jpg";
 import heroImage from "@/components/assets/images/hero.jpg";
-import { useState } from "react";
 import {
   FiArrowRight,
   FiClipboard,
   FiLayers,
-  FiMail,
-  FiMapPin,
-  FiMenu,
-  FiPhone,
   FiShield,
   FiTool,
-  FiX,
   FiCheckCircle,
   FiBarChart2,
   FiSend,
@@ -70,119 +61,8 @@ const processSteps = [
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <div className="min-h-[1024px] min-w-0 bg-[#FAF8FD] font-[family-name:var(--font-alata)] text-[#1B1B1F] antialiased">
-      <div className="bg-[#0B2553] text-[#D9E2FF]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-          <span className="flex items-center gap-1.5 text-[14px] leading-5">
-            <FiMapPin className="size-4" aria-hidden="true" />
-            Registered in Turkey — Industrial &amp; Civil Contracting
-          </span>
-          <div className="hidden items-center gap-6 tabular-nums sm:flex">
-            <a
-              href="tel:+902124001020"
-              className="flex items-center gap-1.5 text-[14px] leading-5 transition-colors hover:text-white"
-            >
-              <FiPhone className="size-4" aria-hidden="true" />
-              +90 212 400 10 20
-            </a>
-            <a
-              href="mailto:info@pritco.com.tr"
-              className="flex items-center gap-1.5 text-[14px] leading-5 transition-colors hover:text-white"
-            >
-              <FiMail className="size-4" aria-hidden="true" />
-              info@pritco.com.tr
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <header className="sticky top-0 z-40 border-b border-[#C5C6D0] bg-white">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="PRITCO Home" className="shrink-0">
-            <Image
-              src={pritcoLogo}
-              alt="PRITCO — Prioritize General Trading and Contracting"
-              priority
-              className="h-12 w-auto object-contain"
-            />
-          </Link>
-
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
-            {[
-              ["Home", "/"],
-              ["Contracting Services", "/services"],
-              ["About Us", "/about"],
-              ["Contact", "/contact"],
-            ].map(([label, href], index) => (
-              <Link
-                key={label}
-                href={href}
-                className={`text-[14px] py-2 transition-colors hover:text-[#BC0009] ${
-                  index === 0 ? "font-semibold text-[#BC0009]" : "text-[#44464F]"
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/contact"
-              className="hidden h-11 items-center justify-center rounded-sm bg-[#BC0009] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#E41F1B] sm:inline-flex"
-            >
-              Request a Quote
-            </Link>
-            <button
-              type="button"
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex size-10 items-center justify-center rounded-sm border border-[#C5C6D0] bg-white text-[#1B1B1F] lg:hidden"
-            >
-              {menuOpen ? <FiX className="size-5" /> : <FiMenu className="size-5" />}
-            </button>
-          </div>
-        </div>
-
-        {menuOpen && (
-          <nav
-            className="border-t border-[#C5C6D0] bg-white px-4 py-4 lg:hidden"
-            aria-label="Mobile navigation"
-          >
-            <div className="mx-auto flex max-w-7xl flex-col">
-              {[
-                ["Home", "/"],
-                ["Contracting Services", "/services"],
-                ["About Us", "/about"],
-                ["Contact", "/contact"],
-              ].map(([label, href], index) => (
-                <Link
-                  key={label}
-                  href={href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`py-2 text-[14px] ${
-                    index === 0 ? "text-[#BC0009]" : "text-[#1B1B1F]"
-                  }`}
-                >
-                  {label}
-                </Link>
-              ))}
-              <Link
-                href="/contact"
-                onClick={() => setMenuOpen(false)}
-                className="mt-2 inline-flex h-12 items-center justify-center rounded-sm bg-[#BC0009] px-5 text-[14px] text-white"
-              >
-                Request a Quote
-              </Link>
-            </div>
-          </nav>
-        )}
-      </header>
-
+    <div className="min-h-256 min-w-0 bg-[#FAF8FD] font-(family-name:--font-alata) text-[#1B1B1F] antialiased">
       <main id="top" className="flex-1">
         <section className="relative overflow-hidden bg-[#001132] text-white">
           <div className="absolute inset-0">
@@ -202,10 +82,10 @@ export default function Home() {
                   REGISTERED IN TURKEY • SINCE 2010
                 </span>
               </div>
-              <h1 className="max-w-[760px] text-[32px] leading-[38px] font-bold tracking-[-0.5px] text-white sm:text-[52px] sm:leading-[58px] sm:tracking-[-1px]">
+              <h1 className="max-w-190 text-[32px] leading-9.5 font-bold tracking-[-0.5px] text-white sm:text-[52px] sm:leading-14.5 sm:tracking-[-1px]">
                 Trusted Globally. Building the Future with Excellence.
               </h1>
-              <p className="max-w-[680px] text-[18px] leading-7 text-[#D9E2FF]">
+              <p className="max-w-170 text-[18px] leading-7 text-[#D9E2FF]">
                 PRITCO delivers turnkey civil works, pipeline installation, gas and water
                 treatment stations, cathodic protection, and SCADA automation across Turkey.
               </p>
@@ -237,7 +117,7 @@ export default function Home() {
                 ["ISO & NDT", "Strict Quality & Safety Compliance"],
               ].map(([value, label]) => (
                 <div key={value} className="flex flex-col gap-1">
-                  <span className="text-[28px] leading-[34px] font-bold tracking-[-0.25px] text-[#001132] tabular-nums lg:text-[36px] lg:leading-[44px]">
+                  <span className="text-[28px] leading-8.5 font-bold tracking-[-0.25px] text-[#001132] tabular-nums lg:text-[36px] lg:leading-11">
                     {value}
                   </span>
                   <span className="text-[14px] leading-5 text-[#44464F]">{label}</span>
@@ -254,7 +134,7 @@ export default function Home() {
                 <span className="text-[12px] font-semibold tracking-[0.08em] text-[#BC0009]">
                   CORE CONTRACTING SERVICES
                 </span>
-                <h2 className="text-[28px] leading-[34px] font-bold tracking-[-0.25px] text-[#1B1B1F] lg:text-[36px] lg:leading-[44px]">
+                <h2 className="text-[28px] leading-8.5 font-bold tracking-[-0.25px] text-[#1B1B1F] lg:text-[36px] lg:leading-11">
                   Engineering Tomorrow, Installing Today
                 </h2>
                 <p className="text-[16px] leading-6 text-[#44464F]">
@@ -376,7 +256,7 @@ export default function Home() {
               <span className="text-[12px] font-semibold tracking-[0.08em] text-[#BC0009]">
                 OUR WORK PROCESS
               </span>
-              <h2 className="text-[28px] leading-[34px] font-bold tracking-[-0.25px] text-[#1B1B1F] lg:text-[36px] lg:leading-[44px]">
+              <h2 className="text-[28px] leading-8.5 font-bold tracking-[-0.25px] text-[#1B1B1F] lg:text-[36px] lg:leading-11">
                 Streamlined Execution from Evaluation to Handover
               </h2>
               <p className="text-[16px] leading-6 text-[#44464F]">
@@ -418,7 +298,7 @@ export default function Home() {
         <section id="contact" className="scroll-mt-20 bg-[#0B2553] py-16 text-white">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
             <div className="flex max-w-2xl flex-col gap-2">
-              <h2 className="text-[28px] leading-[34px] font-bold tracking-[-0.25px] text-white lg:text-[36px] lg:leading-[44px]">
+              <h2 className="text-[28px] leading-8.5 font-bold tracking-[-0.25px] text-white lg:text-[36px] lg:leading-11">
                 Unlock Your Project&apos;s Potential with a Custom Quote
               </h2>
               <p className="text-[16px] leading-6 text-[#D9E2FF]">
@@ -437,48 +317,6 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-[#757780] bg-[#001132] text-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <div className="flex flex-col gap-3">
-            <span className="text-[20px] leading-7 font-bold">PRITCO</span>
-            <p className="text-[14px] leading-5 text-[#D9E2FF]">
-              PRITCO – Trusted Globally. Building the Future with Excellence. Since 2010.
-              Registered in Turkey with a dedicated focus on industrial and civil contracting.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3">
-            <h3 className="text-[16px] font-semibold">Contracting Services</h3>
-            <ul className="flex flex-col gap-2 text-[14px] leading-5 text-[#D9E2FF]">
-              <li><Link href="/services#construction" className="hover:text-white">Engineering &amp; Construction</Link></li>
-              <li><Link href="/services#treatment" className="hover:text-white">Gas &amp; Water Treatment</Link></li>
-              <li><Link href="/services#cathodic" className="hover:text-white">Cathodic Protection</Link></li>
-              <li><Link href="/services#scada" className="hover:text-white">SCADA &amp; Automation</Link></li>
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3">
-            <h3 className="text-[16px] font-semibold">Company</h3>
-            <ul className="flex flex-col gap-2 text-[14px] leading-5 text-[#D9E2FF]">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li><Link href="/about" className="hover:text-white">About Us</Link></li>
-              <li><Link href="/contact" className="hover:text-white">Request a Quote</Link></li>
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3">
-            <h3 className="text-[16px] font-semibold">Turkey Contracting Office</h3>
-            <ul className="flex flex-col gap-2 text-[14px] leading-5 tabular-nums text-[#D9E2FF]">
-              <li>Istanbul, Republic of Turkey</li>
-              <li>+90 212 400 10 20</li>
-              <li>info@pritco.com.tr</li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-[#0B2553]">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-[14px] leading-5 text-[#D9E2FF] sm:flex-row sm:px-6 lg:px-8">
-            <span>© 2026 PRITCO — Prioritize General Trading &amp; Contracting. All Rights Reserved.</span>
-            <span>Turkey Contracting Division</span>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   FiActivity,
   FiDroplet,
   FiShield,
   FiTool,
 } from "react-icons/fi";
-import { PritcoShell } from "@/components/pritco-shell";
 import pipelineImage from "@/components/assets/images/pipeline.jpg";
 import treatmentImage from "@/components/assets/images/treatment.jpg";
 import weldingImage from "@/components/assets/images/pritco-hero.jpg";
@@ -96,6 +95,19 @@ export default function ServicesPage() {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activePanel = servicePanels[activeTab];
 
+  useEffect(() => {
+    function syncTabFromHash() {
+      const requestedTab = serviceTabs.find(
+        (tab) => tab.id === window.location.hash.slice(1),
+      );
+      if (requestedTab) setActiveTab(requestedTab.id);
+    }
+
+    syncTabFromHash();
+    window.addEventListener("hashchange", syncTabFromHash);
+    return () => window.removeEventListener("hashchange", syncTabFromHash);
+  }, []);
+
   function handleTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
     let nextIndex: number | undefined;
 
@@ -118,7 +130,7 @@ export default function ServicesPage() {
   }
 
   return (
-    <PritcoShell active="services">
+    <main className="flex-1">
       <section className="bg-[#001132] py-14 text-white sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
           <span className="text-[12px] font-semibold tracking-[0.08em] text-[#D9E2FF]">
@@ -153,7 +165,7 @@ export default function ServicesPage() {
                     ref={(element) => {
                       tabRefs.current[index] = element;
                     }}
-                    id={`tab-${tab.id}`}
+                    id={tab.id}
                     type="button"
                     role="tab"
                     aria-selected={selected}
@@ -177,7 +189,7 @@ export default function ServicesPage() {
             <div
               id={`panel-${activeTab}`}
               role="tabpanel"
-              aria-labelledby={`tab-${activeTab}`}
+              aria-labelledby={activeTab}
               tabIndex={0}
               className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
             >
@@ -223,6 +235,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-    </PritcoShell>
+    </main>
   );
 }

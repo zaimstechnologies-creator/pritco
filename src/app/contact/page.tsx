@@ -2,7 +2,6 @@
 
 import { FormEvent, useState } from "react";
 import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
-import { PritcoShell } from "@/components/pritco-shell";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -13,7 +12,7 @@ export default function ContactPage() {
   }
 
   return (
-    <PritcoShell active="contact">
+    <main className="flex-1">
       <section className="bg-[#FAF8FD] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -81,6 +80,6 @@ export default function ContactPage() {
           </aside>
         </div>
       </section>
-    </PritcoShell>
+    </main>
   );
 }

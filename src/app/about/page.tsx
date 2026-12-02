@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { PritcoShell } from "@/components/pritco-shell";
 import aboutTeamImage from "@/components/assets/images/unnamed.jpg";
 
 export const metadata = {
@@ -10,7 +9,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <PritcoShell active="about">
+    <main className="flex-1">
       <section className="bg-[#001132] py-14 text-white sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
           <span className="text-[12px] font-semibold tracking-[0.08em] text-[#D9E2FF]">
@@ -111,6 +110,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </PritcoShell>
+    </main>
   );
 }

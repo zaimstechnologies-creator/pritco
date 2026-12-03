@@ -1,5 +1,6 @@
 import Image from "next/image";
 import aboutTeamImage from "@/components/assets/images/unnamed.jpg";
+import { HomeAnimations, MotionReveal } from "@/components/home/HomeAnimations";
 
 export const metadata = {
   title: "About Us | PRITCO Contracting Turkey",
@@ -9,9 +10,10 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="flex-1">
+    <HomeAnimations>
+      <main className="flex-1 bg-[#FAF8FD] text-[#122033]">
       <section className="bg-[#001132] py-14 text-white sm:py-16">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
+      <MotionReveal className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
           <span className="text-[12px] font-semibold tracking-[0.08em] text-[#D9E2FF]">
             ABOUT PRITCO • SINCE 2010
           </span>
@@ -23,21 +25,20 @@ export default function AboutPage() {
             engineering heritage with Prioritize General Trading (PGT), PRITCO is
             dedicated exclusively to contracting excellence.
           </p>
-        </div>
+        </MotionReveal>
       </section>
 
       <section className="bg-[#FAF8FD] py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-[0_20px_60px_rgba(0,17,50,0.16)] lg:col-span-6">
+          <div data-gsap-reveal className="overflow-hidden rounded-2xl bg-white shadow-[0_20px_60px_rgba(0,17,50,0.16)] lg:col-span-6">
             <Image
               src={aboutTeamImage}
               alt="Three PRITCO engineers reviewing construction plans at a project site"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="block h-auto w-full rounded-xl"
+              className="block h-auto w-full"
             />
           </div>
 
-          <div className="flex flex-col gap-4 lg:col-span-6">
+          <div data-gsap-reveal className="flex flex-col gap-4 lg:col-span-6">
             <span className="text-[12px] font-semibold tracking-[0.08em] text-[#BC0009]">
               TURKEY CONTRACTING DIVISION
             </span>
@@ -60,9 +61,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#C5C6D0] bg-[#F5F3F7] py-16">
+      <section className="border-y border-[#C5C6D0] bg-[#FAF8FD] py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <article className="flex flex-col gap-4 rounded border border-[#C5C6D0] bg-white p-8 lg:col-span-7">
+          <article data-gsap-reveal className="flex flex-col gap-4 rounded border border-[#C5C6D0] bg-white p-8 lg:col-span-7">
             <span className="text-[12px] font-semibold tracking-[0.08em] text-[#BC0009]">
               CHAIRMAN&apos;S MESSAGE
             </span>
@@ -88,7 +89,7 @@ export default function AboutPage() {
           </article>
 
           <div className="flex flex-col gap-4 lg:col-span-5">
-            <article className="flex flex-col gap-2 rounded border border-[#C5C6D0] bg-white p-6">
+            <article data-gsap-reveal className="flex flex-col gap-2 rounded border border-[#C5C6D0] bg-white p-6">
               <h3 className="text-[20px] leading-7 font-semibold text-[#0B2553]">
                 Our Mission
               </h3>
@@ -98,7 +99,7 @@ export default function AboutPage() {
                 engineering quality.
               </p>
             </article>
-            <article className="flex flex-col gap-2 rounded border border-[#C5C6D0] bg-white p-6">
+            <article data-gsap-reveal className="flex flex-col gap-2 rounded border border-[#C5C6D0] bg-white p-6">
               <h3 className="text-[20px] leading-7 font-semibold text-[#0B2553]">
                 Core Values
               </h3>
@@ -110,6 +111,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+      </main>
+    </HomeAnimations>
   );
 }

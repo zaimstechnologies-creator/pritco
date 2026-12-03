@@ -12,6 +12,7 @@ import pipelineImage from "@/components/assets/images/pipeline.jpg";
 import treatmentImage from "@/components/assets/images/treatment.jpg";
 import weldingImage from "@/components/assets/images/pritco-hero.jpg";
 import industrialPlantImage from "@/components/assets/images/hero.jpg";
+import { HomeAnimations, MotionReveal } from "@/components/home/HomeAnimations";
 
 const serviceTabs = [
   { id: "construction", label: "Construction & Installation", icon: FiTool },
@@ -130,9 +131,10 @@ export default function ServicesPage() {
   }
 
   return (
-    <main className="flex-1">
+    <HomeAnimations>
+      <main className="flex-1 bg-[#FAF8FD] text-[#122033]">
       <section className="bg-[#001132] py-14 text-white sm:py-16">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
+        <MotionReveal className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 lg:px-8">
           <span className="text-[12px] font-semibold tracking-[0.08em] text-[#D9E2FF]">
             PRITCO TURKEY • CONTRACTING DIVISIONS
           </span>
@@ -144,7 +146,7 @@ export default function ServicesPage() {
             corrosion protection, and SCADA control systems delivered to international
             standards.
           </p>
-        </div>
+        </MotionReveal>
       </section>
 
       <section className="bg-[#FAF8FD] py-12 sm:py-16">
@@ -153,6 +155,7 @@ export default function ServicesPage() {
             <div
               role="tablist"
               aria-label="Contracting divisions"
+              data-gsap-reveal
               className="flex flex-wrap gap-2 border-b border-[#C5C6D0] pb-4"
             >
               {serviceTabs.map((tab, index) => {
@@ -186,55 +189,58 @@ export default function ServicesPage() {
               })}
             </div>
 
-            <div
-              id={`panel-${activeTab}`}
-              role="tabpanel"
-              aria-labelledby={activeTab}
-              tabIndex={0}
-              className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
-            >
-              <article className="overflow-hidden rounded border border-[#C5C6D0] bg-white lg:col-span-5">
-                <div className="relative h-72 bg-[#EFEDF2]">
-                  <Image
-                    src={activePanel.image}
-                    alt={activePanel.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-col gap-2 p-6">
-                  <span className="text-[12px] font-semibold tracking-[0.08em] text-[#BC0009]">
-                    {activePanel.kicker}
-                  </span>
-                  <h2 className="text-[24px] leading-8 font-semibold text-[#1B1B1F]">
-                    {activePanel.title}
-                  </h2>
-                  <p className="text-[16px] leading-6 text-[#44464F]">
-                    {activePanel.description}
-                  </p>
-                </div>
-              </article>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-                {activePanel.items.map(([title, description]) => (
-                  <article
-                    key={title}
-                    className="flex flex-col gap-1.5 rounded border border-[#C5C6D0] bg-white p-5"
-                  >
-                    <h3 className="text-[16px] leading-6 font-semibold text-[#0B2553]">
-                      {title}
-                    </h3>
-                    <p className="text-[14px] leading-5 text-[#44464F]">
-                      {description}
+            <MotionReveal key={activeTab}>
+              <div
+                id={`panel-${activeTab}`}
+                role="tabpanel"
+                aria-labelledby={activeTab}
+                tabIndex={0}
+                className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
+              >
+                <article className="overflow-hidden rounded border border-[#C5C6D0] bg-white lg:col-span-5">
+                  <div className="relative h-72 bg-[#EFEDF2]">
+                    <Image
+                      src={activePanel.image}
+                      alt={activePanel.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-2 p-6">
+                    <span className="text-[12px] font-semibold tracking-[0.08em] text-[#BC0009]">
+                      {activePanel.kicker}
+                    </span>
+                    <h2 className="text-[24px] leading-8 font-semibold text-[#1B1B1F]">
+                      {activePanel.title}
+                    </h2>
+                    <p className="text-[16px] leading-6 text-[#44464F]">
+                      {activePanel.description}
                     </p>
-                  </article>
-                ))}
+                  </div>
+                </article>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+                  {activePanel.items.map(([title, description]) => (
+                    <article
+                      key={title}
+                      className="flex flex-col gap-1.5 rounded border border-[#C5C6D0] bg-white p-5"
+                    >
+                      <h3 className="text-[16px] leading-6 font-semibold text-[#0B2553]">
+                        {title}
+                      </h3>
+                      <p className="text-[14px] leading-5 text-[#44464F]">
+                        {description}
+                      </p>
+                    </article>
+                  ))}
+                </div>
               </div>
+            </MotionReveal>
             </div>
           </div>
-        </div>
       </section>
-    </main>
+      </main>
+    </HomeAnimations>
   );
 }

@@ -14,6 +14,7 @@ import {
   FiTool,
 } from "react-icons/fi";
 import { HomeAnimations, MotionReveal } from "@/components/home/HomeAnimations";
+import { HomeImageCarousel } from "@/components/home/HomeImageCarousel";
 
 const services = [
   {
@@ -91,7 +92,7 @@ const credentials = [
 export default function Home() {
   return (
     <HomeAnimations>
-      <main id="top" className="overflow-hidden bg-[#f5f3ee] text-[#122033]">
+      <main id="top" className="overflow-hidden bg-[#FAF8FD] text-[#122033]">
         <section className="relative isolate min-h-160 overflow-hidden bg-[#09182b] text-white sm:min-h-172.5">
           <div className="absolute inset-0 -z-20">
             <Image
@@ -138,33 +139,7 @@ export default function Home() {
                 </div>
               </MotionReveal>
 
-              <figure className="relative hidden h-90 overflow-hidden border border-white/25 bg-[#18283a] md:block lg:h-105">
-                <Image
-                  src={constructionImage}
-                  alt="PRITCO field crew installing a pipeline at an industrial site"
-                  fill
-                  sizes="(max-width: 1024px) 40vw, 480px"
-                  className="object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-[#09182b]/95 via-[#09182b]/15 to-[#09182b]/20" />
-                <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 sm:p-5">
-                  <span className="inline-flex items-center gap-2 border border-white/30 bg-[#09182b]/60 px-3 py-2 text-[9px] font-semibold tracking-[0.15em] text-white backdrop-blur-sm">
-                    <span className="size-1.5 rounded-full bg-[#e3493e]" />
-                    FIELD EXECUTION
-                  </span>
-                  <span className="border border-white/30 bg-[#09182b]/60 px-2.5 py-2 text-[8px] font-semibold tracking-[0.12em] text-white/90 backdrop-blur-sm">
-                    04 SPECIALIST DIVISIONS
-                  </span>
-                </div>
-                <figcaption className="absolute inset-x-0 bottom-0 border-l-2 border-[#e7a18d] p-4 sm:p-5">
-                  <p className="text-[9px] font-semibold tracking-[0.17em] text-white/70">
-                    PIPELINE SYSTEMS
-                  </p>
-                  <p className="mt-1 font-(family-name:--font-radio-canada) text-[19px] leading-tight font-medium text-white sm:text-[22px]">
-                    Built in the field.
-                  </p>
-                </figcaption>
-              </figure>
+              <HomeImageCarousel />
             </div>
 
             <div className="mt-8 flex items-end justify-between border-t border-white/25 pt-4">
@@ -184,7 +159,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-label="PRITCO credentials" className="bg-[#eae7df]">
+        <section aria-label="PRITCO credentials" className="bg-[#FAF8FD]">
           <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#c9c4b8] px-5 sm:grid-cols-4 sm:divide-y-0 sm:px-8 lg:px-12">
             {credentials.map((item) => (
               <div
@@ -238,7 +213,7 @@ export default function Home() {
                         sizes="(max-width: 640px) 100vw, 50vw"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
                       />
-                      <span className="absolute left-4 top-4 bg-[#f5f3ee] px-2.5 py-1.5 text-[9px] font-bold tracking-[0.16em] text-[#122033]">
+                      <span className="absolute left-4 top-4 bg-[#FAF8FD] px-2.5 py-1.5 text-[9px] font-bold tracking-[0.16em] text-[#122033]">
                         {service.detail}
                       </span>
                       <span className="absolute bottom-4 right-4 font-(family-name:--font-radio-canada) text-[14px] font-medium text-white drop-shadow">
@@ -347,7 +322,7 @@ export default function Home() {
             </MotionReveal>
             <Link
               href="/contact"
-              className="group inline-flex min-h-14 shrink-0 items-center justify-between gap-10 bg-[#f5f3ee] px-5 text-[12px] font-semibold tracking-[0.04em] text-[#122033] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group inline-flex min-h-14 shrink-0 items-center justify-between gap-10 bg-[#FAF8FD] px-5 text-[12px] font-semibold tracking-[0.04em] text-[#122033] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               DISCUSS YOUR PROJECT
               <FiArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

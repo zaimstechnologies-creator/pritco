@@ -17,6 +17,7 @@ import {
   FleetRegisterSection,
 } from "@/components/services/ConcreteAndFleetSections";
 import { ProjectPhotoGallery } from "@/components/services/ProjectPhotoGallery";
+import { SupplyLogisticsSection } from "@/components/services/SupplyLogisticsSection";
 import { Card } from "@/components/ui/card";
 
 export const metadata = {
@@ -230,6 +231,7 @@ export default function ServicesPage() {
                 </div>
               </div>
             </section>
+            <SupplyLogisticsSection />
             <ConcreteProductionSection />
             <FleetRegisterSection />
             <ProjectPhotoGallery />

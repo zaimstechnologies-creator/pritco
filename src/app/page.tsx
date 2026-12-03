@@ -226,6 +226,19 @@ export default function Home() {
               Client logos
             </h2>
             <CompanyLogoCarousel />
+            <p className="mt-4 text-xs leading-5 text-[#62645f]">
+              Logos are reproduced as provided by PRITCO for identification
+              only. Samsung Engineering is a different company from Samsung
+              C&amp;T, whose purchase order is reproduced in Appendix C. View
+              the{" "}
+              <Link
+                href="/clients"
+                className="font-semibold text-[#0b2553] underline decoration-[#cf342d] underline-offset-2"
+              >
+                client and project list
+              </Link>
+              .
+            </p>
           </div>
         </section>
         <HomeProjectPhotos />

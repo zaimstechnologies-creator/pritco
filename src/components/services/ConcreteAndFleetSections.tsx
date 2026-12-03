@@ -110,6 +110,11 @@ const operationFacts = [
     value:
       "Material storage, conveyors, maintenance warehouse, administration and HSE facilities",
   },
+  {
+    label: "Delivery fleet",
+    value:
+      "PRITCO mixer trucks, concrete pumps and water tankers - see the fleet register below",
+  },
 ] as const;
 
 export function ConcreteProductionSection() {

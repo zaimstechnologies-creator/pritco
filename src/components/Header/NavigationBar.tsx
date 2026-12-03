@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { FiMail, FiMapPin, FiMenu, FiPhone, FiX } from "react-icons/fi";
-import pritcoLogo from "@/components/assets/images/Pritco logo.png";
+import pritcoLogo from "@/components/assets/images/pritco-logo-wordmark.png";
 
 const navItems = [
   { label: "Home", href: "/", key: "home" },
@@ -48,13 +48,20 @@ export function PritcoHeader() {
 
       <header className="sticky top-0 z-40 border-b border-[#C5C6D0] bg-white">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="PRITCO Home" className="shrink-0">
+          <Link
+            href="/"
+            aria-label="PRITCO Home"
+            className="flex shrink-0 flex-col items-center"
+          >
             <Image
               src={pritcoLogo}
-              alt="PRITCO"
+              alt=""
               priority
-              className="h-12 w-auto object-contain"
+              className="h-10 w-auto object-contain"
             />
+            <span className="whitespace-nowrap text-[9px] leading-3 font-semibold tracking-[0.035em] text-[#535C6B]">
+              Prioritize General Trading &amp; Contracting
+            </span>
           </Link>
 
           <nav

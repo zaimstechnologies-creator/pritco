@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import pritcoLogo from "@/components/assets/images/Pritco logo.png";
+import pritcoLogo from "@/components/assets/images/pritco-logo-wordmark.png";
 
 const serviceLinks = [
   { label: "Engineering & construction", href: "/services#construction" },
@@ -39,12 +39,15 @@ export function PritcoFooter() {
         {/* Brand */}
         <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-4">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1.5">
+            <span className="flex w-fit flex-col items-center rounded-md bg-white px-3 py-2">
               <Image
                 src={pritcoLogo}
-                alt="PRITCO — Prioritize General Trading and Contracting"
-                className="h-7 w-auto object-contain"
+                alt="PRITCO"
+                className="h-8 w-auto object-contain"
               />
+              <span className="whitespace-nowrap text-[8px] leading-3 font-semibold tracking-[0.03em] text-[#535C6B]">
+                Prioritize General Trading &amp; Contracting
+              </span>
             </span>
           </div>
           <p className="max-w-[38ch] text-[15px] leading-7 text-[#A9B8D9]">

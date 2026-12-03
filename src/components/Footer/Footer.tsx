@@ -33,7 +33,7 @@ const iconBox =
 
 export function PritcoFooter() {
   return (
-    <footer className="bg-[#030A1F] text-white">
+    <footer className="bg-[#041F4C] text-white">
       {/* Main grid */}
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-10 gap-y-12 px-4 pb-14 pt-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Brand */}

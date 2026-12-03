@@ -25,7 +25,7 @@ export function PritcoHeader() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <span className="flex items-center gap-1.5 text-[14px] leading-5">
             <FiMapPin className="size-4" aria-hidden="true" />
-            Registered in Turkey — Industrial &amp; Civil Contracting
+            Registered in Turkey Industrial &amp; Civil Contracting
           </span>
           <div className="hidden items-center gap-6 tabular-nums sm:flex">
             <a
@@ -83,7 +83,7 @@ export function PritcoHeader() {
                 {active === item.key && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-1 left-0 h-[3px] w-full rounded-full bg-[#BC0009]"
+                    className="absolute bottom-1 left-0 h-0.75 w-full rounded-full bg-[#BC0009]"
                   />
                 )}
               </Link>

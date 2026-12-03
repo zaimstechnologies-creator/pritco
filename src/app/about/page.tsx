@@ -15,7 +15,7 @@ export default function AboutPage() {
           <span className="text-[12px] font-semibold tracking-[0.08em] text-[#D9E2FF]">
             ABOUT PRITCO • SINCE 2010
           </span>
-          <h1 className="max-w-4xl text-[32px] leading-[38px] font-bold tracking-[-0.5px] text-balance sm:text-[52px] sm:leading-[58px] sm:tracking-[-1px]">
+          <h1 className="max-w-4xl text-[32px] leading-9.5 font-bold tracking-[-0.5px] text-balance sm:text-[52px] sm:leading-14.5 sm:tracking-[-1px]">
             Connecting Opportunities, Building Lasting Infrastructure
           </h1>
           <p className="max-w-prose text-[18px] leading-7 text-[#D9E2FF]">
@@ -41,14 +41,14 @@ export default function AboutPage() {
             <span className="text-[12px] font-semibold tracking-[0.08em] text-[#BC0009]">
               TURKEY CONTRACTING DIVISION
             </span>
-            <h2 className="text-[28px] leading-[34px] font-bold tracking-[-0.25px] text-[#1B1B1F] text-balance lg:text-[36px] lg:leading-[44px]">
+            <h2 className="text-[28px] leading-8.5 font-bold tracking-[-0.25px] text-[#1B1B1F] text-balance lg:text-[36px] lg:leading-11">
               Engineering Precision &amp; Uncompromising Safety
             </h2>
             <p className="text-[16px] leading-6 text-[#44464F]">
               Since 2010, our group has built a reputation as a reliable partner
               committed to technical rigor and client satisfaction. In Turkey,
               PRITCO focuses exclusively on industrial, energy, and civil
-              contracting—delivering resilient infrastructure that meets strict
+              contracting delivering resilient infrastructure that meets strict
               international standards.
             </p>
             <p className="text-[16px] leading-6 text-[#44464F]">

@@ -17,7 +17,7 @@ export default function ContactPage() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="text-[12px] font-semibold tracking-[0.12em] text-[#BC0009]">TENDERS &amp; PROJECT INQUIRIES</span>
-            <h1 className="mt-3 text-[32px] leading-[38px] font-bold text-[#1B1B1F] sm:text-[52px] sm:leading-[58px]">Request a Contracting Quote</h1>
+            <h1 className="mt-3 text-[32px] leading-9.5 font-bold text-[#1B1B1F] sm:text-[52px] sm:leading-14.5">Request a Contracting Quote</h1>
             <p className="mt-5 max-w-2xl text-[18px] leading-8 text-[#44464F]">
               Connect directly with PRITCO&apos;s Turkey engineering and procurement team for
               civil works, pipeline installation, treatment stations, cathodic protection,
@@ -74,7 +74,7 @@ export default function ContactPage() {
             </div>
             <div className="mt-6 rounded border border-[#C5C6D0] bg-[#F5F3F7] p-6 sm:p-8">
               <h2 className="text-[20px] font-semibold text-[#1B1B1F]">Global Affiliate Office (PGT)</h2>
-              <p className="mt-4 text-[14px] leading-6 text-[#44464F]">Prioritize General Trading LLC — Office AF11, First Floor, Block 1-A, Samari Retail, Ras Al Khor Industrial Area 3, Dubai, UAE.</p>
+              <p className="mt-4 text-[14px] leading-6 text-[#44464F]">Prioritize General Trading LLC Office AF11, First Floor, Block 1-A, Samari Retail, Ras Al Khor Industrial Area 3, Dubai, UAE.</p>
               <p className="mt-4 text-[14px] tabular-nums text-[#44464F]">+971 4 294 0020 • info@pgtae.com</p>
             </div>
           </aside>

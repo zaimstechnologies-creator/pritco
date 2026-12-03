@@ -4,15 +4,16 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import pritcoLogo from "@/components/assets/images/pritco-logo-wordmark.png";
 
 const serviceLinks = [
-  { label: "Engineering & construction", href: "/services#construction" },
-  { label: "Gas & water treatment", href: "/services#treatment" },
-  { label: "Cathodic protection", href: "/services#cathodic" },
-  { label: "SCADA & automation", href: "/services#scada" },
+  { label: "All services", href: "/services" },
+  { label: "Iraq operations", href: "/operations" },
+  { label: "Clients & projects", href: "/clients" },
+  { label: "Orders & certificates", href: "/documents" },
 ];
 
 const companyLinks = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
+  { label: "Clients", href: "/clients" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -51,8 +52,8 @@ export function PritcoFooter() {
             </span>
           </div>
           <p className="max-w-[38ch] text-[15px] leading-7 text-[#A9B8D9]">
-            Trusted globally, building the future with excellence. Registered in
-            Turkey and focused on industrial and civil contracting.
+            Trusted globally. Building the future with excellence. Trading and
+            contracting for energy and construction projects since 2010.
           </p>
         </div>
 
@@ -87,18 +88,18 @@ export function PritcoFooter() {
                 <Phone className="size-4" aria-hidden="true" />
               </span>
               <Link
-                href="tel:+902124001020"
+                href="tel:+97142940020"
                 className={`${font} whitespace-nowrap text-base font-bold leading-6 text-white transition-colors hover:text-[#FF4D5E] focus-visible:text-[#FF4D5E] focus-visible:outline-none sm:text-lg`}
               >
-                +90 212 400 10 20
+                +971 4 294 0020
               </Link>
             </li>
             <li className="flex items-center gap-3">
               <span className={iconBox}>
                 <Mail className="size-4" aria-hidden="true" />
               </span>
-              <Link href="mailto:info@pritco.com.tr" className={link}>
-                info@pritco.com.tr
+              <Link href="mailto:Info@pgtae.com" className={link}>
+                Info@pgtae.com
               </Link>
             </li>
             <li className="flex items-start gap-3">
@@ -107,9 +108,9 @@ export function PritcoFooter() {
               </span>
               <address className="text-[15px] not-italic leading-6 text-[#A9B8D9]">
                 <span className="block font-medium text-white">
-                  Contracting division
+                  Head office
                 </span>
-                Istanbul, Republic of Türkiye
+                Dubai, United Arab Emirates
               </address>
             </li>
           </ul>
@@ -123,7 +124,7 @@ export function PritcoFooter() {
             © 2010 PRITCO. Prioritize General Trading &amp; Contracting. All
             rights reserved.
           </span>
-          <span>Turkey Contracting Division</span>
+          <span>Dubai · UAE | Iraq | Saudi Arabia</span>
         </div>
       </div>
     </footer>

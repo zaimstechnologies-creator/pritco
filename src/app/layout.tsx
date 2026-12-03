@@ -17,9 +17,9 @@ const alata = Alata({
 });
 
 export const metadata: Metadata = {
-  title: "PRITCO | Contracting Excellence in Turkey",
+  title: "PRITCO | Prioritize General Trading & Contracting",
   description:
-    "Turnkey civil works, pipeline installation, treatment systems, cathodic protection and SCADA automation across Turkey.",
+    "Trading and contracting for energy and construction projects across the UAE, Iraq and Saudi Arabia.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

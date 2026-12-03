@@ -9,8 +9,11 @@ import pritcoLogo from "@/components/assets/images/pritco-logo-wordmark.png";
 
 const navItems = [
   { label: "Home", href: "/", key: "home" },
-  { label: "Contracting Services", href: "/services", key: "services" },
-  { label: "About Us", href: "/about", key: "about" },
+  { label: "About", href: "/about", key: "about" },
+  { label: "Services", href: "/services", key: "services" },
+  { label: "Operations", href: "/operations", key: "operations" },
+  { label: "Documents", href: "/documents", key: "documents" },
+  { label: "Clients", href: "/clients", key: "clients" },
   { label: "Contact", href: "/contact", key: "contact" },
 ] as const;
 
@@ -25,22 +28,22 @@ export function PritcoHeader() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <span className="flex items-center gap-1.5 text-[14px] leading-5">
             <FiMapPin className="size-4" aria-hidden="true" />
-            Registered in Turkey Industrial &amp; Civil Contracting
+            Head office · Dubai, United Arab Emirates
           </span>
           <div className="hidden items-center gap-6 tabular-nums sm:flex">
             <a
-              href="tel:+902124001020"
+              href="tel:+97142940020"
               className="flex items-center gap-1.5 text-[14px] leading-5 transition-colors hover:text-white"
             >
               <FiPhone className="size-4" aria-hidden="true" />
-              +90 212 400 10 20
+              +971 4 294 0020
             </a>
             <a
-              href="mailto:info@pritco.com.tr"
+              href="mailto:Info@pgtae.com"
               className="flex items-center gap-1.5 text-[14px] leading-5 transition-colors hover:text-white"
             >
               <FiMail className="size-4" aria-hidden="true" />
-              info@pritco.com.tr
+              Info@pgtae.com
             </a>
           </div>
         </div>
@@ -95,7 +98,7 @@ export function PritcoHeader() {
               href="/contact"
               className="hidden h-11 items-center justify-center rounded-sm bg-[#BC0009] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#E41F1B] sm:inline-flex"
             >
-              Request a Quote
+              Request a quotation
             </Link>
             <button
               type="button"
@@ -141,7 +144,7 @@ export function PritcoHeader() {
                 onClick={() => setMenuOpen(false)}
                 className="mt-2 inline-flex h-12 items-center justify-center rounded-sm bg-[#BC0009] px-5 text-[14px] text-white"
               >
-                Request a Quote
+                Request a quotation
               </Link>
             </div>
           </nav>

@@ -1,338 +1,41 @@
 import Image from "next/image";
 import Link from "next/link";
-import constructionImage from "@/components/assets/images/pipeline.jpg";
-import treatmentImage from "@/components/assets/images/treatment.jpg";
-import heroImage from "@/components/assets/images/hero.jpg";
-import cathodicImage from "@/components/assets/images/cathodic-protection-unsplash.jpg";
-import scadaImage from "@/components/assets/images/scada-control-room-unsplash.jpg";
-import {
-  FiArrowDown,
-  FiArrowUpRight,
-  FiCheckCircle,
-  FiClipboard,
-  FiLayers,
-  FiTool,
-} from "react-icons/fi";
+import { ArrowUpRight, CheckCircle2, ClipboardList, PackageCheck, Truck } from "lucide-react";
 import { HomeAnimations, MotionReveal } from "@/components/home/HomeAnimations";
 import { HomeImageCarousel } from "@/components/home/HomeImageCarousel";
+import { CompanyLogoCarousel } from "@/components/home/CompanyLogoCarousel";
+import profile01 from "@/components/assets/images/profile/profile-01.jpg";
+import profile03 from "@/components/assets/images/profile/profile-03.jpg";
+import profile04 from "@/components/assets/images/profile/profile-04.jpg";
+import profile06 from "@/components/assets/images/profile/profile-06.jpg";
+import profile08 from "@/components/assets/images/profile/profile-08.jpg";
 
-const services = [
-  {
-    index: "01",
-    title: "Construction & installation",
-    subtitle: "Civil works · welding · pipelines",
-    description:
-      "From first trench to final weld: site preparation, pipeline installation, NDT inspection, and commissioning support.",
-    image: constructionImage,
-    imageAlt: "Crews guide a large steel pipeline into an open trench",
-    detail: "FIELD-READY TEAMS",
-  },
-  {
-    index: "02",
-    title: "Gas & water treatment",
-    subtitle: "Process units · pumping stations",
-    description:
-      "Dehydration stations, slug catchers, pigging and injection systems, and industrial wastewater treatment.",
-    image: treatmentImage,
-    imageAlt: "Workers assembling steel reinforcement at an industrial construction site",
-    detail: "TURNKEY PROCESS",
-  },
-  {
-    index: "03",
-    title: "Cathodic protection",
-    subtitle: "Corrosion defense · asset integrity",
-    description:
-      "Survey-led impressed current and sacrificial anode systems, engineered to protect critical assets for the long run.",
-    image: cathodicImage,
-    imageAlt: "Steel pipework and process equipment at a petrochemical facility",
-    detail: "BUILT FOR LONGEVITY",
-  },
-  {
-    index: "04",
-    title: "SCADA & control systems",
-    subtitle: "Automation · DCS · telemetry",
-    description:
-      "Practical automation and monitoring for water, wastewater, storage, blending, and industrial process systems.",
-    image: scadaImage,
-    imageAlt: "An operator monitoring multiple system displays in a control room",
-    detail: "CONNECTED OPERATIONS",
-  },
-];
-
-const processSteps = [
-  {
-    icon: FiClipboard,
-    title: "Evaluate",
-    description: "We listen, visit the site, and define the scope down to the detail.",
-  },
-  {
-    icon: FiLayers,
-    title: "Engineer",
-    description: "A clear technical plan, materials schedule, and safety framework.",
-  },
-  {
-    icon: FiTool,
-    title: "Deliver",
-    description: "Disciplined field execution, welding, inspection, and installation.",
-  },
-  {
-    icon: FiCheckCircle,
-    title: "Commission",
-    description: "Tested systems, as-built records, and a considered handover.",
-  },
-];
-
-const credentials = [
-  { value: "2010", label: "Established in Turkey" },
-  { value: "04", label: "Specialist divisions" },
-  { value: "360°", label: "Project delivery" },
-  { value: "HSE", label: "Built into every stage" },
-];
+const sectors = [
+  ["Oil & Gas", "Pipes, valves, tools, safety equipment, and electrical and mechanical components.", profile03],
+  ["Concrete Production", "Basrah batch plant, laboratory, mixers, pumps and tankers for continuous pours.", profile06],
+  ["Construction & Civil Works", "Industrial tanks, excavation, road works, electrical work and prefab facilities.", profile08],
+  ["Global Procurement", "Import, export, logistics coordination and materials sourced against orders.", profile04],
+] as const;
+const steps = [[ClipboardList, "Quote to specification", "We quote against the client’s stated specification and delivery requirements."], [PackageCheck, "Order in writing", "Work proceeds on a purchase order or contract with agreed scope and terms."], [Truck, "Delivery as specified", "Materials move to the named site, port or destination with instructed packing."], [CheckCircle2, "Documents on delivery", "Delivery notes, tax invoices and test certificates are supplied where required."]] as const;
 
 export default function Home() {
-  return (
-    <HomeAnimations>
-      <main id="top" className="overflow-hidden bg-[#FAF8FD] text-[#122033]">
-        <section className="relative isolate min-h-160 overflow-hidden bg-[#09182b] text-white sm:min-h-172.5">
-          <div className="absolute inset-0 -z-20">
-            <Image
-              src={heroImage}
-              alt="A suspension bridge spanning an industrial waterfront at dusk"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center opacity-55"
-            />
-          </div>
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,24,43,.68)_0%,rgba(9,24,43,.64)_24%,rgba(9,24,43,.48)_56%,rgba(9,24,43,.16)_100%)]" />
-          <div className="absolute inset-0 -z-10 opacity-[0.16] industrial-grid" />
-          <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-linear-to-t from-[#09182b] to-transparent" />
-
-          <div className="mx-auto flex min-h-160 max-w-7xl flex-col justify-between px-5 pb-6 pt-14 sm:min-h-172.5 sm:px-8 sm:pb-8 sm:pt-20 lg:px-12">
-            <div className="grid flex-1 items-center gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(240px,.95fr)] lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,.9fr)] lg:gap-12">
-              <MotionReveal className="max-w-170">
-                <h1 className="font-(family-name:--font-radio-canada) text-[clamp(2.6rem,13vw,3.35rem)] leading-[0.96] font-semibold tracking-[-0.06em] text-white sm:text-[clamp(3.5rem,7vw,5rem)] sm:leading-[0.93] lg:text-[clamp(4rem,5.4vw,5.5rem)] lg:leading-[0.94]">
-                  The work
-                  <br />
-                  beneath
-                  <br />
-                  what&apos;s next.
-                </h1>
-                <p className="mt-5 max-w-125 text-[15px] leading-[1.7] text-white/75 sm:mt-6 sm:text-[17px] lg:text-[18px]">
-                  We build the essential systems that keep industries moving from
-                  first groundworks to the moment a project is ready to run.
-                </p>
-                <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
-                  <Link
-                    href="/contact"
-                    className="group inline-flex min-h-12 items-center gap-5 bg-[#cf342d] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#e34d43] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:min-h-13 sm:gap-7 sm:px-5 sm:text-[13px]"
-                  >
-                    Start a conversation
-                    <FiArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                  <Link
-                    href="/services"
-                    className="inline-flex min-h-12 items-center gap-2.5 border border-white/35 px-4 text-[12px] font-medium text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:min-h-13 sm:gap-3 sm:px-5 sm:text-[13px]"
-                  >
-                    Explore our capabilities
-                  </Link>
-                </div>
-              </MotionReveal>
-
-              <HomeImageCarousel />
-            </div>
-
-            <div className="mt-8 flex items-end justify-between border-t border-white/25 pt-4">
-              <p className="text-[10px] font-medium tracking-[0.18em] text-white/55">
-                ENGINEERING WITH INTENTION
-              </p>
-              <a
-                href="#capabilities"
-                className="group inline-flex items-center gap-3 text-[11px] font-medium tracking-[0.12em] text-white/80"
-              >
-                SCROLL TO EXPLORE
-                <span className="flex size-8 items-center justify-center rounded-full border border-white/35 transition-colors group-hover:bg-white group-hover:text-[#09182b]">
-                  <FiArrowDown className="size-3.5" />
-                </span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section aria-label="PRITCO credentials" className="bg-[#FAF8FD]">
-          <div
-            data-gsap-stagger
-            className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#c9c4b8] px-5 sm:grid-cols-4 sm:divide-y-0 sm:px-8 lg:px-12"
-          >
-            {credentials.map((item) => (
-              <div
-                key={item.value}
-                data-gsap-reveal
-                className="flex min-h-31.5 flex-col justify-center px-4 py-6 first:pl-0 sm:min-h-36.5 sm:px-7"
-              >
-                <span className="font-(family-name:--font-radio-canada) text-[30px] leading-none font-semibold tracking-tighter text-[#122033] sm:text-[36px]">
-                  {item.value}
-                </span>
-                <span className="mt-2 text-[11px] leading-4 text-[#62645f] sm:text-[12px]">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="capabilities" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <div className="mb-10 grid gap-5 md:grid-cols-[1fr_auto] md:items-end lg:mb-12 lg:gap-8">
-              <div className="max-w-175">
-                <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#b32f2b]">
-                  CAPABILITIES / 01-04
-                </p>
-                <h2 className="font-(family-name:--font-radio-canada) text-[clamp(2rem,3.7vw,3.25rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-[#122033]">
-                  Grounded in detail.
-                  <br />
-                  Ready for what&apos;s next.
-                </h2>
-              </div>
-              <p className="max-w-83.75 text-[13px] leading-[1.7] text-[#62645f] sm:text-[14px] md:pb-1">
-                One accountable partner for the infrastructure, process, and
-                systems behind essential operations.
-              </p>
-            </div>
-
-            <div data-gsap-stagger className="grid gap-4 sm:grid-cols-2">
-              {services.map((service) => {
-                return (
-                  <article
-                    key={service.index}
-                    data-gsap-reveal
-                    className="group flex min-h-95 flex-col overflow-hidden border border-[#d6d2c8] bg-[#fbfaf7] transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1 hover:border-[#9a9588] hover:shadow-xl motion-reduce:transition-none"
-                  >
-                    <div className="relative h-48 overflow-hidden bg-[#dedbd2] sm:h-52">
-                      <Image
-                        src={service.image}
-                        alt={service.imageAlt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-                      />
-                      <span className="absolute left-4 top-4 bg-[#FAF8FD] px-2.5 py-1.5 text-[9px] font-bold tracking-[0.16em] text-[#122033]">
-                        {service.detail}
-                      </span>
-                      <span className="absolute bottom-4 right-4 font-(family-name:--font-radio-canada) text-[14px] font-medium text-white drop-shadow">
-                        {service.index}
-                      </span>
-                    </div>
-                    <div className="flex flex-1 flex-col justify-between gap-5 p-4 sm:p-5">
-                      <div>
-                        <p className="text-[9px] font-semibold tracking-[0.12em] text-[#b32f2b] sm:text-[10px]">
-                          {service.subtitle}
-                        </p>
-                        <h3 className="mt-2 font-(family-name:--font-radio-canada) text-[21px] leading-tight font-semibold tracking-[-0.03em] text-[#122033] sm:text-[24px]">
-                          {service.title}
-                        </h3>
-                        <p className="mt-2.5 max-w-145 text-[12px] leading-[1.7] text-[#62645f] sm:text-[13px]">
-                          {service.description}
-                        </p>
-                      </div>
-                      <Link
-                        href="/services"
-                        aria-label={`Explore ${service.title}`}
-                        className="inline-flex w-fit items-center gap-2 text-[11px] font-semibold tracking-[0.06em] text-[#122033] transition-colors hover:text-[#b32f2b]"
-                      >
-                        EXPLORE SCOPE
-                        <FiArrowUpRight aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section id="approach" className="scroll-mt-24 bg-[#0c1b2e] py-16 text-white sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <div data-gsap-reveal>
-                <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#e7a18d]">
-                  A CLEAR PATH FROM PLAN TO PERFORMANCE
-                </p>
-                <h2 className="font-(family-name:--font-radio-canada) text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.04] font-semibold tracking-[-0.045em]">
-                  Every detail has
-                  <br />
-                  its place.
-                </h2>
-                <p className="mt-4 max-w-105 text-[13px] leading-[1.7] text-white/65 sm:text-[14px]">
-                  A considered process keeps people safe, decisions clear, and
-                  complex work moving in the right direction.
-                </p>
-                <Link
-                  href="/about"
-                  className="mt-8 inline-flex items-center gap-3 border-b border-white/35 pb-2 text-[11px] font-semibold tracking-[0.11em] text-white transition-colors hover:border-[#e7a18d] hover:text-[#e7a18d]"
-                >
-                  GET TO KNOW PRITCO
-                  <FiArrowUpRight aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div data-gsap-stagger className="grid gap-0 sm:grid-cols-2">
-                {processSteps.map((step, index) => {
-                  const Icon = step.icon;
-                  return (
-                    <article
-                      key={step.title}
-                      data-gsap-reveal
-                      className="border-t border-white/20 py-5 transition-colors duration-300 hover:bg-white/5 motion-reduce:transition-none sm:px-5 sm:py-6 odd:sm:pl-0 even:sm:border-l even:sm:pl-6"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-(family-name:--font-radio-canada) text-[13px] tracking-widest text-[#e7a18d]">
-                          0{index + 1}
-                        </span>
-                        <Icon className="size-4.5 text-white/65" aria-hidden="true" />
-                      </div>
-                      <h3 className="mt-5 font-(family-name:--font-radio-canada) text-[20px] font-medium tracking-[-0.03em] sm:text-[22px]">
-                        {step.title}
-                      </h3>
-                      <p className="mt-2 max-w-65 text-[12px] leading-[1.6] text-white/60">
-                        {step.description}
-                      </p>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="relative overflow-hidden bg-[#cf342d] text-white">
-          <div className="absolute -right-20 -top-32 size-90 rounded-full border border-white/15 sm:size-125" />
-          <div className="absolute -right-4 -top-16 size-65 rounded-full border border-white/15 sm:size-100" />
-          <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-12">
-            <MotionReveal className="max-w-180">
-              <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-white/75">
-                YOUR NEXT PROJECT STARTS HERE
-              </p>
-              <h2 className="font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.045em]">
-                Let&apos;s make
-                <br />
-                the essential, exceptional.
-              </h2>
-              <p className="mt-5 max-w-132.5 text-[14px] leading-6 text-white/75">
-                Tell us what you&apos;re building. Our Istanbul team is ready to
-                understand your scope and shape the next steps.
-              </p>
-            </MotionReveal>
-            <Link
-              href="/contact"
-              className="group inline-flex min-h-14 shrink-0 items-center justify-between gap-10 bg-[#FAF8FD] px-5 text-[12px] font-semibold tracking-[0.04em] text-[#122033] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              DISCUSS YOUR PROJECT
-              <FiArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-        </section>
-      </main>
-    </HomeAnimations>
-  );
+  return <HomeAnimations><main className="overflow-hidden bg-[#FAF8FD] text-[#122033]">
+    <section className="relative isolate min-h-155 overflow-hidden bg-[#09182b] text-white sm:min-h-165">
+      <Image src={profile01} alt="Illustrative refinery environment showing PRITCO branding" fill priority sizes="100vw" className="object-cover opacity-60" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,24,43,.92)_0%,rgba(9,24,43,.76)_48%,rgba(9,24,43,.30)_100%)]" />
+      <div className="relative mx-auto flex min-h-155 max-w-7xl flex-col justify-between px-5 pb-6 pt-14 sm:min-h-165 sm:px-8 sm:pt-18 lg:px-12">
+        <div className="grid flex-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,.72fr)] lg:gap-14">
+          <MotionReveal className="max-w-145"><p className="text-[11px] font-semibold tracking-[.2em] text-[#e7a18d]">PRITCO · SINCE 2010</p><h1 className="mt-5 font-(family-name:--font-radio-canada) text-[clamp(2.5rem,6vw,4.8rem)] leading-[.95] font-semibold tracking-[-.06em]">Trusted globally.<br />Building the future<br />with excellence.</h1><p className="mt-5 max-w-115 text-[15px] leading-6 text-white/80 sm:text-[17px] sm:leading-7">Trading and contracting for energy and construction projects, managed from Dubai and delivered across the UAE, Iraq and Saudi Arabia.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/contact" className="inline-flex min-h-12 items-center gap-3 bg-[#cf342d] px-5 text-[13px] font-semibold hover:bg-[#e34d43]">Request a quotation <ArrowUpRight className="size-4" /></Link><Link href="/services" className="inline-flex min-h-12 items-center border border-white/40 px-5 text-[13px] font-semibold hover:bg-white/10">Explore services</Link></div></MotionReveal>
+          <HomeImageCarousel />
+        </div>
+        <div className="mt-7 flex items-center justify-between border-t border-white/25 pt-4"><span className="text-[10px] font-medium tracking-[.18em] text-white/60">ENERGY · CONSTRUCTION · PROCUREMENT</span><a href="#capabilities" className="text-[10px] font-semibold tracking-[.14em] text-white/85 hover:text-white">SCROLL TO EXPLORE ↓</a></div>
+      </div>
+    </section>
+    <section className="border-b border-[#d6d2c8] bg-white"><div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#d6d2c8] px-5 sm:grid-cols-4 sm:divide-y-0 sm:px-8 lg:px-12">{[["2010","Established in Dubai"],["24","BOC-approved fleet units"],["4","Purchase orders in profile"],["29.13%","ICV certificate score"]].map(([value,label])=><div key={label} className="px-4 py-7 sm:px-7"><p className="font-(family-name:--font-radio-canada) text-3xl font-semibold">{value}</p><p className="mt-2 text-[11px] leading-4 text-[#62645f]">{label}</p></div>)}</div></section>
+    <section className="border-b border-[#d6d2c8] bg-white py-14 sm:py-18"><div className="mx-auto grid max-w-7xl gap-7 px-5 sm:px-8 lg:grid-cols-[.7fr_1.3fr] lg:px-12"><div><p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b]">CHAIRMAN’S MESSAGE</p><p className="mt-3 font-(family-name:--font-radio-canada) text-xl font-semibold">Mr. Hassan</p><p className="text-sm text-[#62645f]">Managing Director<br />Prioritize General Trading LLC</p></div><blockquote className="border-l-2 border-[#cf342d] pl-6 font-(family-name:--font-radio-canada) text-xl leading-8 font-medium tracking-[-.025em] text-[#20314a]">“Our mission has always been to deliver comprehensive, high-quality solutions that elevate industries and communities. Our reputation is built on trust, results, and relationships.”</blockquote></div></section>
+    <section className="border-b border-[#d6d2c8] bg-[#F5F3F7] py-14 sm:py-18"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b]">CLIENT IDENTIFICATION</p><h2 className="mt-3 font-(family-name:--font-radio-canada) text-3xl font-semibold tracking-[-.04em]">Companies listed in our profile</h2><CompanyLogoCarousel /><p className="mt-4 text-[12px] leading-5 text-[#62645f]">Logos are reproduced from the company profile for identification only.</p></div></section>
+    <section id="capabilities" className="py-16 sm:py-20 lg:py-24"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><MotionReveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b]">WHAT WE DO</p><h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.3rem)] leading-[1.04] font-semibold tracking-[-.045em]">Practical supply and<br />project support.</h2></div><p className="max-w-95 text-[14px] leading-6 text-[#62645f]">Every service is offered where PRITCO has the people and knowledge to deliver it.</p></MotionReveal><div className="grid gap-4 sm:grid-cols-2">{sectors.map(([title,description,image])=><article key={title} className="overflow-hidden border border-[#d6d2c8] bg-white"><div className="relative h-52"><Image src={image} alt="" fill sizes="(max-width:640px) 100vw,50vw" className="object-cover" /></div><div className="p-5"><h3 className="font-(family-name:--font-radio-canada) text-2xl font-semibold">{title}</h3><p className="mt-2 text-[13px] leading-6 text-[#62645f]">{description}</p></div></article>)}</div></div></section>
+    <section className="bg-[#0c1b2e] py-16 text-white sm:py-20 lg:py-24"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><MotionReveal><p className="text-[10px] font-bold tracking-[.2em] text-[#e7a18d]">HOW AN ORDER IS HANDLED</p><h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.3rem)] leading-[1.04] font-semibold tracking-[-.045em]">Clear terms from<br />quotation to delivery.</h2></MotionReveal><div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4">{steps.map(([Icon,title,description],index)=><article key={title} className="border-t border-white/20 p-5 first:pl-0 lg:border-l lg:first:border-l-0"><p className="text-sm tracking-widest text-[#e7a18d]">0{index+1}</p><Icon className="mt-7 size-5 text-white/75" /><h3 className="mt-5 font-(family-name:--font-radio-canada) text-xl font-medium">{title}</h3><p className="mt-2 text-[13px] leading-6 text-white/65">{description}</p></article>)}</div></div></section>
+    <section className="bg-[#cf342d] text-white"><div className="mx-auto flex max-w-7xl flex-col gap-7 px-5 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-12"><div><p className="text-[10px] font-bold tracking-[.2em] text-white/75">PROJECT ENQUIRIES</p><h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] font-semibold tracking-[-.045em]">Tell us the specification,<br />quantity, location and date.</h2></div><Link href="/contact" className="inline-flex min-h-14 items-center justify-between gap-10 bg-white px-5 text-[12px] font-bold tracking-[.04em] text-[#122033]">CONTACT HEAD OFFICE <ArrowUpRight className="size-4" /></Link></div></section>
+  </main></HomeAnimations>;
 }

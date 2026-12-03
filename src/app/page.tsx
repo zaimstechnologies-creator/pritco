@@ -180,10 +180,9 @@ export default function Home() {
             <MotionReveal className="mx-auto max-w-5xl">
               <Card
                 role="article"
-                className="gap-0 rounded-none border border-[#d6d2c8] border-t-4 border-t-[#cf342d] bg-white p-6 sm:p-9 lg:p-12"
+                className="gap-0 rounded-none border border-[#d6d2c8] border-t-4 border-t-[#cf342d] bg-[#f3f1f4] p-6 sm:p-9 lg:p-12"
               >
                 <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-[#cf342d]" aria-hidden="true" />
                   <p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b] sm:text-xs">
                     CHAIRMAN’S MESSAGE
                   </p>
@@ -247,7 +246,7 @@ export default function Home() {
                 <Card
                   role="article"
                   key={title}
-                  className="group gap-0 rounded-none border border-[#d6d2c8] bg-white p-5 sm:p-6"
+                  className="group gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-5 sm:p-6"
                 >
                   <Icon
                     className="size-5 text-[#b32f2b]"

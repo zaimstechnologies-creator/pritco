@@ -13,38 +13,38 @@ import tankConstructionTimestamp2 from "@/components/assets/images/projects/tank
 const photos = [
   {
     image: siteAerialVertical,
-    title: "Project site",
-    alt: "Aerial view of an industrial construction site",
+    title: "Storage tanks under construction",
+    alt: "Aerial view of storage tanks and construction work across the site",
   },
   {
     image: siteAerialTanks,
     title: "Tank construction",
-    alt: "Aerial view of circular industrial tanks and surrounding works",
+    alt: "Aerial view of storage tanks under construction",
   },
   {
     image: siteAerialOverview,
-    title: "Site overview",
-    alt: "Elevated view of a construction site with industrial tanks",
+    title: "Construction and supply projects",
+    alt: "Elevated view of an industrial construction site with storage tanks",
   },
   {
     image: siteAerialOverview2,
-    title: "Construction progress",
-    alt: "Aerial view across an industrial project site",
+    title: "Tank construction",
+    alt: "Aerial view across tanks and industrial construction work",
   },
   {
     image: siteAerialClose,
-    title: "Project works",
-    alt: "Elevated view of tank and construction work",
+    title: "Tank construction",
+    alt: "Elevated view of a storage tank and construction work",
   },
   {
     image: siteAerialAngle,
-    title: "Tank project",
-    alt: "Aerial view of circular tanks under construction",
+    title: "Storage tanks under construction",
+    alt: "Aerial view of tank roof assembly and construction work",
   },
   {
     image: siteAerialAngled,
-    title: "Site progress",
-    alt: "Aerial view of an industrial construction project",
+    title: "Tank construction",
+    alt: "Aerial view of storage tanks under construction",
   },
   {
     image: tankConstructionTimestamp1,
@@ -67,18 +67,21 @@ export function ProjectPhotoGallery() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-9 max-w-3xl">
           <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
-            PROJECT PHOTOS
+            CONSTRUCTION & CIVIL WORKS
           </p>
           <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
-            Batch plant and tank construction.
+            Industrial tank construction.
           </h2>
+          <p className="mt-3 text-sm leading-6 text-[#62645f]">
+            Industrial tank construction is Service F1 in this profile.
+          </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {photos.map(({ image, title, alt }) => (
             <Card
               role="article"
               key={image.src}
-              className="gap-0 rounded-none border border-[#d6d2c8] bg-white p-0"
+              className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0"
             >
               <figure className="relative aspect-[4/3] overflow-hidden bg-[#f0eee9]">
                 <Image

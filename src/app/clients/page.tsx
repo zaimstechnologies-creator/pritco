@@ -111,7 +111,7 @@ export default function ClientsPage() {
                 Companies and locations listed in the profile.
               </h2>
             </MotionReveal>
-            <Card className="gap-0 rounded-none border border-[#d6d2c8] bg-white p-0">
+            <Card className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0">
               <div className="hidden grid-cols-[1.3fr_1fr] bg-[#0c1b2e] px-5 py-4 text-[10px] font-bold tracking-[.12em] text-white uppercase sm:grid">
                 <span>Company name</span>
                 <span>Location / project</span>
@@ -151,7 +151,7 @@ export default function ClientsPage() {
                 <Card
                   role="article"
                   key={title}
-                  className="gap-0 rounded-none border border-[#d6d2c8] bg-[#FAF8FD] p-5 sm:p-7"
+                  className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-5 sm:p-7"
                 >
                   <h3 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#0b2553]">
                     {title}

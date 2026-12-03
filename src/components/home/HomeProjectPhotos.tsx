@@ -9,27 +9,27 @@ import tankAerial from "@/components/assets/images/projects/tank-roof-aerial.jpg
 const photos = [
   {
     image: batchPlant,
-    category: "BATCH PLANT",
-    title: "Concrete production",
-    alt: "ELKON batching plant equipment at the Basrah facility",
+    category: "CONCRETE PRODUCTION - IRAQ",
+    title: "PRITCO batch plant, Basrah",
+    alt: "ELKON batch plant in the Basrah project corridor in Iraq.",
   },
   {
     image: tankConstruction,
-    category: "TANK CONSTRUCTION",
-    title: "Tank construction on site",
-    alt: "Workers building a large industrial storage tank",
+    category: "CONSTRUCTION & CIVIL WORKS",
+    title: "Industrial tank construction",
+    alt: "Storage tank under construction, with workers assembling the tank roof.",
   },
   {
     image: tankAerial,
-    category: "PROJECT SITE",
-    title: "Aerial project view",
-    alt: "Aerial view of large circular tanks under construction",
+    category: "CONSTRUCTION & CIVIL WORKS",
+    title: "Tank roof assembly",
+    alt: "Storage tanks under construction, viewed from above.",
   },
 ] as const;
 
 export function HomeProjectPhotos() {
   return (
-    <section className="border-y border-[#d6d2c8] bg-white py-16 sm:py-20 lg:py-24">
+    <section className="border-y border-[#d6d2c8] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
@@ -41,7 +41,9 @@ export function HomeProjectPhotos() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-[#62645f]">
-            A closer look at PRITCO’s batch plant and construction work.
+            PRITCO operates its own batch plant in the Basrah project
+            corridor in Iraq. The plant is 2.9 km from the project site it
+            serves, a transit time of under five minutes.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -49,7 +51,7 @@ export function HomeProjectPhotos() {
             <Card
               role="article"
               key={image.src}
-              className="gap-0 rounded-none border border-[#d6d2c8] bg-white p-0"
+              className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0"
             >
               <figure className="relative aspect-[4/3] overflow-hidden bg-[#f0eee9]">
                 <Image

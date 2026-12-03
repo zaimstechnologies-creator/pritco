@@ -54,7 +54,7 @@ export default function ContactPage() {
             <MotionReveal>
               <Card
                 role="article"
-                className="gap-0 rounded-none border border-[#d6d2c8] bg-white p-6 sm:p-8"
+                className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-6 sm:p-8"
               >
                 <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
                   HEAD OFFICE
@@ -124,7 +124,7 @@ export default function ContactPage() {
             <MotionReveal className="space-y-5">
               <Card
                 role="article"
-                className="gap-0 rounded-none border border-[#d6d2c8] bg-white p-6 sm:p-7"
+                className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-6 sm:p-7"
               >
                 <h2 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#0b2553]">
                   Company identification
@@ -152,7 +152,7 @@ export default function ContactPage() {
 
               <Card
                 role="article"
-                className="gap-0 rounded-none border border-[#d6d2c8] bg-white p-6 sm:p-7"
+                className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-6 sm:p-7"
               >
                 <h2 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#0b2553]">
                   Other contacts

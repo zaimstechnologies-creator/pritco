@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { FiMail, FiMapPin, FiMenu, FiPhone, FiX } from "react-icons/fi";
-import pritcoLogo from "@/components/assets/images/pritco-logo-wordmark.png";
+import pritcoLogo from "@/components/assets/images/pritco-logo.png";
 
 const navItems = [
   { label: "Home", href: "/", key: "home" },
@@ -53,17 +53,14 @@ export function PritcoHeader() {
           <Link
             href="/"
             aria-label="PRITCO Home"
-            className="flex shrink-0 flex-col items-center"
+            className="flex shrink-0 items-center"
           >
             <Image
               src={pritcoLogo}
               alt=""
               priority
-              className="h-10 w-auto object-contain"
+              className="h-auto w-40 object-contain sm:w-44"
             />
-            <span className="whitespace-nowrap text-[9px] leading-3 font-semibold tracking-[0.035em] text-[#535C6B]">
-              Prioritize General Trading &amp; Contracting
-            </span>
           </Link>
 
           <nav
@@ -104,7 +101,7 @@ export function PritcoHeader() {
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex size-10 items-center justify-center rounded-sm border border-[#C5C6D0] bg-white text-[#1B1B1F] xl:hidden"
+              className="inline-flex size-10 cursor-pointer items-center justify-center rounded-sm border border-[#C5C6D0] bg-white text-[#1B1B1F] xl:hidden"
             >
               {menuOpen ? <FiX className="size-5" /> : <FiMenu className="size-5" />}
             </button>

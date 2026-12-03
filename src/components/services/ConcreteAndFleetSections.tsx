@@ -124,7 +124,7 @@ export function ConcreteProductionSection() {
             <figure className="relative min-h-75 sm:min-h-105">
               <Image
                 src={batchPlant}
-                alt="Batching plant equipment at PRITCO's Basrah facility"
+                alt="ELKON batch plant in the Basrah project corridor in Iraq."
                 fill
                 quality={90}
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -159,7 +159,7 @@ export function ConcreteProductionSection() {
             approved technical standards, and the testing records form part of
             the delivery documentation.
           </p>
-          <Card className="mt-7 gap-0 rounded-none border border-[#d6d2c8] bg-white p-0">
+          <Card className="mt-7 gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0">
             <dl className="divide-y divide-[#d6d2c8]">
               {operationFacts.map(({ label, value }) => (
                 <div
@@ -200,7 +200,7 @@ export function FleetRegisterSection() {
           </p>
         </MotionReveal>
 
-        <Card className="mt-7 gap-0 rounded-none border border-[#d6d2c8] bg-white p-0">
+        <Card className="mt-7 gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0">
           <div className="overflow-x-auto">
             <table className="w-full min-w-190 border-collapse text-left text-[13px]">
             <thead className="bg-[#0c1b2e] text-white">

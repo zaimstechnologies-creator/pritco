@@ -99,7 +99,7 @@ function CertificateDetails({
   return (
     <Card
       role="article"
-      className="gap-0 rounded-none border border-[#d6d2c8] bg-white p-5 sm:p-7"
+      className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-5 sm:p-7"
     >
       <h3 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#0b2553]">
         {title}
@@ -166,7 +166,7 @@ export default function DocumentsPage() {
                 <MotionReveal key={appendix}>
                   <Card
                     role="article"
-                    className="h-full gap-0 rounded-none border border-[#d6d2c8] bg-white p-5 sm:p-7"
+                    className="h-full gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-5 sm:p-7"
                   >
                     <p className="text-[10px] font-bold tracking-[.16em] text-[#b32f2b]">
                       APPENDIX {appendix}
@@ -234,7 +234,7 @@ export default function DocumentsPage() {
               {appendices.map(([letter, description]) => (
                 <Card
                   key={letter}
-                  className="flex-row items-start gap-4 rounded-none border border-[#d6d2c8] bg-white p-5 sm:p-6"
+                  className="flex-row items-start gap-4 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-5 sm:p-6"
                 >
                   <span className="font-(family-name:--font-radio-canada) text-3xl font-semibold text-[#cf342d]">
                     {letter}

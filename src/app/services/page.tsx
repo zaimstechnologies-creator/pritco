@@ -195,7 +195,7 @@ export default function ServicesPage() {
                     <MotionReveal key={code}>
                       <Card
                         role="article"
-                        className="h-full gap-0 rounded-none border border-[#d6d2c8] bg-white p-6 sm:p-7"
+                        className="h-full gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-6 sm:p-7"
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div>

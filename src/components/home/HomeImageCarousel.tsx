@@ -12,8 +12,8 @@ import tankConstruction from "@/components/assets/images/projects/tank-construct
 
 const slides = [
   { image: profile04, tag: "MATERIAL SUPPLY", title: "Pipes, valves and fittings, ready to order.", alt: "Illustrative PRITCO-branded material warehouse; not a PRITCO warehouse" },
-  { image: siteAerial, tag: "PROJECT SITE", title: "Project work from above.", alt: "Aerial view of an industrial construction site with circular tanks" },
-  { image: tankConstruction, tag: "TANK CONSTRUCTION", title: "Industrial tank construction on site.", alt: "Workers and a crane beside a large industrial tank under construction" },
+  { image: siteAerial, tag: "CONSTRUCTION & CIVIL WORKS", title: "Storage tanks under construction.", alt: "Aerial view of storage tanks and construction work across the site" },
+  { image: tankConstruction, tag: "TANK CONSTRUCTION", title: "Industrial tank construction.", alt: "Storage tanks under construction with tank roof assembly" },
   { image: profile09, tag: "FLEET", title: "Fleet and equipment.", alt: "Illustrative concrete pump; not a PRITCO unit" },
 ] as const;
 
@@ -70,7 +70,7 @@ export function HomeImageCarousel() {
                   aria-label={`Show image ${index + 1}`}
                   aria-pressed={active === index}
                   onClick={() => setActive(index)}
-                  className="p-1.5"
+                  className="cursor-pointer p-1.5"
                 >
                   <span
                     className={`block h-1.5 rounded-full ${active === index ? "w-5 bg-white" : "w-1.5 bg-white/50"}`}
@@ -81,7 +81,7 @@ export function HomeImageCarousel() {
             <button
               aria-label={paused ? "Resume gallery" : "Pause gallery"}
               onClick={() => setPaused((value) => !value)}
-              className="flex size-8 items-center justify-center border border-white/40 text-white"
+              className="flex size-8 cursor-pointer items-center justify-center border border-white/40 text-white"
             >
               {paused ? (
                 <FiPlay className="size-3" />

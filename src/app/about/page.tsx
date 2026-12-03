@@ -245,7 +245,7 @@ export default function AboutPage() {
             <MotionReveal className="w-full max-w-3xl">
               <Card
                 role="article"
-                className="flex h-full flex-col justify-between gap-8 rounded-none border border-[#d6d2c8] bg-white p-7 sm:p-9"
+                className="flex h-full flex-col justify-between gap-8 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-7 sm:p-9"
               >
                 <div>
                   <p className="text-[11px] font-bold tracking-[0.18em] text-[#b71412] sm:text-xs">

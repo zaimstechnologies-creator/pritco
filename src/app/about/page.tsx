@@ -29,7 +29,10 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-[#FAF8FD] py-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div
+          data-gsap-stagger
+          className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8"
+        >
           <div data-gsap-reveal className="overflow-hidden rounded-2xl bg-white shadow-[0_20px_60px_rgba(0,17,50,0.16)] lg:col-span-6">
             <Image
               src={aboutTeamImage}
@@ -62,8 +65,11 @@ export default function AboutPage() {
       </section>
 
       <section className="border-y border-[#C5C6D0] bg-[#FAF8FD] py-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <article data-gsap-reveal className="flex flex-col gap-4 rounded border border-[#C5C6D0] bg-white p-8 lg:col-span-7">
+        <div
+          data-gsap-stagger
+          className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8"
+        >
+          <article data-gsap-reveal className="flex flex-col gap-4 rounded border border-[#C5C6D0] bg-white p-8 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none lg:col-span-7">
             <span className="text-[12px] font-semibold tracking-[0.08em] text-[#BC0009]">
               CHAIRMAN&apos;S MESSAGE
             </span>
@@ -89,7 +95,7 @@ export default function AboutPage() {
           </article>
 
           <div className="flex flex-col gap-4 lg:col-span-5">
-            <article data-gsap-reveal className="flex flex-col gap-2 rounded border border-[#C5C6D0] bg-white p-6">
+            <article data-gsap-reveal className="flex flex-col gap-2 rounded border border-[#C5C6D0] bg-white p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none">
               <h3 className="text-[20px] leading-7 font-semibold text-[#0B2553]">
                 Our Mission
               </h3>
@@ -99,7 +105,7 @@ export default function AboutPage() {
                 engineering quality.
               </p>
             </article>
-            <article data-gsap-reveal className="flex flex-col gap-2 rounded border border-[#C5C6D0] bg-white p-6">
+            <article data-gsap-reveal className="flex flex-col gap-2 rounded border border-[#C5C6D0] bg-white p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none">
               <h3 className="text-[20px] leading-7 font-semibold text-[#0B2553]">
                 Core Values
               </h3>

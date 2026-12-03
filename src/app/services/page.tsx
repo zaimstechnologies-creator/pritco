@@ -155,7 +155,7 @@ export default function ServicesPage() {
             <div
               role="tablist"
               aria-label="Contracting divisions"
-              data-gsap-reveal
+              data-gsap-stagger
               className="flex flex-wrap gap-2 border-b border-[#C5C6D0] pb-4"
             >
               {serviceTabs.map((tab, index) => {
@@ -168,6 +168,7 @@ export default function ServicesPage() {
                     ref={(element) => {
                       tabRefs.current[index] = element;
                     }}
+                    data-gsap-reveal
                     id={tab.id}
                     type="button"
                     role="tab"
@@ -176,7 +177,7 @@ export default function ServicesPage() {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActiveTab(tab.id)}
                     onKeyDown={(event) => handleTabKeyDown(event, index)}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-sm px-4 py-2.5 text-left text-[14px] transition-colors ${
+                    className={`inline-flex min-h-11 items-center gap-2 rounded-sm px-4 py-2.5 text-left text-[14px] transition-[color,background-color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${
                       selected
                         ? "bg-[#001132] text-white"
                         : "bg-[#EFEDF2] text-[#44464F] hover:bg-[#E9E7EC]"
@@ -197,14 +198,14 @@ export default function ServicesPage() {
                 tabIndex={0}
                 className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
               >
-                <article className="overflow-hidden rounded border border-[#C5C6D0] bg-white lg:col-span-5">
+                <article className="group overflow-hidden rounded border border-[#C5C6D0] bg-white lg:col-span-5">
                   <div className="relative h-72 bg-[#EFEDF2]">
                     <Image
                       src={activePanel.image}
                       alt={activePanel.imageAlt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                     />
                   </div>
                   <div className="flex flex-col gap-2 p-6">
@@ -224,7 +225,7 @@ export default function ServicesPage() {
                   {activePanel.items.map(([title, description]) => (
                     <article
                       key={title}
-                      className="flex flex-col gap-1.5 rounded border border-[#C5C6D0] bg-white p-5"
+                      className="flex flex-col gap-1.5 rounded border border-[#C5C6D0] bg-white p-5 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#9a9588] hover:shadow-md motion-reduce:transition-none"
                     >
                       <h3 className="text-[16px] leading-6 font-semibold text-[#0B2553]">
                         {title}

@@ -67,8 +67,8 @@ export default function ContactPage() {
             </form>
           </div>
 
-          <aside className="lg:col-span-5">
-            <div data-gsap-reveal className="rounded border border-[#C5C6D0] bg-white p-6 sm:p-8">
+          <aside data-gsap-stagger className="lg:col-span-5">
+            <div data-gsap-reveal className="rounded border border-[#C5C6D0] bg-white p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none sm:p-8">
               <h2 className="text-[24px] font-semibold text-[#1B1B1F]">Turkey Contracting Headquarters</h2>
               <div className="mt-6 space-y-5 text-[14px] text-[#44464F]">
                 <div className="flex gap-3"><FiMapPin className="mt-0.5 size-5 shrink-0 text-[#BC0009]" /><span>Istanbul, Republic of Turkey<br /><span className="text-[#757780]">(Registered Contracting Entity)</span></span></div>
@@ -76,7 +76,7 @@ export default function ContactPage() {
                 <a href="mailto:info@pritco.com.tr" className="flex gap-3 hover:text-[#BC0009]"><FiMail className="mt-0.5 size-5 shrink-0 text-[#BC0009]" /><span>info@pritco.com.tr</span></a>
               </div>
             </div>
-            <div data-gsap-reveal className="mt-6 rounded border border-[#C5C6D0] bg-[#F5F3F7] p-6 sm:p-8">
+            <div data-gsap-reveal className="mt-6 rounded border border-[#C5C6D0] bg-[#F5F3F7] p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none sm:p-8">
               <h2 className="text-[20px] font-semibold text-[#1B1B1F]">Global Affiliate Office (PGT)</h2>
               <p className="mt-4 text-[14px] leading-6 text-[#44464F]">Prioritize General Trading LLC Office AF11, First Floor, Block 1-A, Samari Retail, Ras Al Khor Industrial Area 3, Dubai, UAE.</p>
               <p className="mt-4 text-[14px] tabular-nums text-[#44464F]">+971 4 294 0020 • info@pgtae.com</p>

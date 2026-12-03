@@ -160,7 +160,10 @@ export default function Home() {
         </section>
 
         <section aria-label="PRITCO credentials" className="bg-[#FAF8FD]">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#c9c4b8] px-5 sm:grid-cols-4 sm:divide-y-0 sm:px-8 lg:px-12">
+          <div
+            data-gsap-stagger
+            className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#c9c4b8] px-5 sm:grid-cols-4 sm:divide-y-0 sm:px-8 lg:px-12"
+          >
             {credentials.map((item) => (
               <div
                 key={item.value}
@@ -197,13 +200,13 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div data-gsap-stagger className="grid gap-4 sm:grid-cols-2">
               {services.map((service) => {
                 return (
                   <article
                     key={service.index}
                     data-gsap-reveal
-                    className="group flex min-h-95 flex-col overflow-hidden border border-[#d6d2c8] bg-[#fbfaf7] transition-colors hover:border-[#9a9588]"
+                    className="group flex min-h-95 flex-col overflow-hidden border border-[#d6d2c8] bg-[#fbfaf7] transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1 hover:border-[#9a9588] hover:shadow-xl motion-reduce:transition-none"
                   >
                     <div className="relative h-48 overflow-hidden bg-[#dedbd2] sm:h-52">
                       <Image
@@ -273,14 +276,14 @@ export default function Home() {
                 </Link>
               </div>
 
-              <div className="grid gap-0 sm:grid-cols-2">
+              <div data-gsap-stagger className="grid gap-0 sm:grid-cols-2">
                 {processSteps.map((step, index) => {
                   const Icon = step.icon;
                   return (
                     <article
                       key={step.title}
                       data-gsap-reveal
-                      className="border-t border-white/20 py-5 sm:px-5 sm:py-6 odd:sm:pl-0 even:sm:border-l even:sm:pl-6"
+                      className="border-t border-white/20 py-5 transition-colors duration-300 hover:bg-white/5 motion-reduce:transition-none sm:px-5 sm:py-6 odd:sm:pl-0 even:sm:border-l even:sm:pl-6"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-(family-name:--font-radio-canada) text-[13px] tracking-widest text-[#e7a18d]">

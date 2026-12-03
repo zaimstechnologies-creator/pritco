@@ -157,21 +157,46 @@ h4 {
   background-size: 32px 32px;
 }
 
+.paper-grid {
+  background-color: #f7f8fc;
+  background-image:
+    linear-gradient(rgba(11, 37, 83, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 37, 83, 0.018) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.site-cursor-glow {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      260px circle at var(--cursor-x, -1000px) var(--cursor-y, -1000px),
+      rgb(207 52 45 / 12%),
+      rgb(207 52 45 / 5%) 38%,
+      transparent 76%
+    ),
+    radial-gradient(
+      520px circle at var(--cursor-x, -1000px) var(--cursor-y, -1000px),
+      rgb(11 37 83 / 6%),
+      transparent 74%
+    );
+  mix-blend-mode: multiply;
+  transition: opacity 240ms ease;
+}
+
+.site-cursor-glow.is-visible {
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-cursor-glow {
+    transition: none;
+  }
+}
+
 .hero-image-mask {
   mask-image: linear-gradient(to right, transparent 0%, black 28%, black 100%);
-}
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.reveal-up {
-  animation: reveal-up 700ms cubic-bezier(0.2, 0, 0, 1) both;
 }

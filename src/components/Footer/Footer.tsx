@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Globe2, Mail, MapPin, Phone } from "lucide-react";
 import pritcoLogo from "@/components/assets/images/pritco-logo-wordmark.png";
 
 const serviceLinks = [
   { label: "All services", href: "/services" },
-  { label: "Iraq operations", href: "/operations" },
+  { label: "Concrete production", href: "/services#concrete" },
+  { label: "Fleet register", href: "/services#fleet" },
+  { label: "Defence supply", href: "/services#defence-supply" },
   { label: "Clients & projects", href: "/clients" },
   { label: "Orders & certificates", href: "/documents" },
 ];
@@ -13,7 +15,8 @@ const serviceLinks = [
 const companyLinks = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
-  { label: "Clients", href: "/clients" },
+  { label: "Project locations", href: "/clients" },
+  { label: "Certificates", href: "/documents" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -52,8 +55,10 @@ export function PritcoFooter() {
             </span>
           </div>
           <p className="max-w-[38ch] text-[15px] leading-7 text-[#A9B8D9]">
-            Trusted globally. Building the future with excellence. Trading and
-            contracting for energy and construction projects since 2010.
+            PRITCO is a trading and contracting company with its head office in
+            Dubai. It was established in 2010 and works mainly for energy and
+            construction projects in the United Arab Emirates, Iraq and Saudi
+            Arabia.
           </p>
         </div>
 
@@ -110,8 +115,51 @@ export function PritcoFooter() {
                 <span className="block font-medium text-white">
                   Head office
                 </span>
-                Dubai, United Arab Emirates
+                Office AF11, First Floor, Block 1-A - Samari Retail - Ras Al
+                Khor Industrial Area 3 - Dubai, United Arab Emirates
               </address>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className={iconBox}>
+                <Mail className="size-4" aria-hidden="true" />
+              </span>
+              <Link href="mailto:info@pritcoglobal.com" className={link}>
+                info@pritcoglobal.com
+              </Link>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className={iconBox}>
+                <Phone className="size-4" aria-hidden="true" />
+              </span>
+              <Link href="tel:+905528548384" className={link}>
+                +90 552 854 83 84
+              </Link>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className={iconBox}>
+                <Globe2 className="size-4" aria-hidden="true" />
+              </span>
+              <a
+                href="https://www.pgtae.com"
+                target="_blank"
+                rel="noreferrer"
+                className={link}
+              >
+                www.pgtae.com
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className={iconBox}>
+                <Globe2 className="size-4" aria-hidden="true" />
+              </span>
+              <a
+                href="https://www.pritcoglobal.com"
+                target="_blank"
+                rel="noreferrer"
+                className={link}
+              >
+                www.pritcoglobal.com
+              </a>
             </li>
           </ul>
         </div>
@@ -121,11 +169,15 @@ export function PritcoFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-center text-[13px] leading-5 text-[#8A9BC2] sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <span>
-            © 2010 PRITCO. Prioritize General Trading &amp; Contracting. All
-            rights reserved.
+            PRITCO - Prioritize General Trading &amp; Contracting · Established
+            2010
           </span>
-          <span>Dubai · UAE | Iraq | Saudi Arabia</span>
+          <span>Dubai head office · Work across the UAE, Iraq and Saudi Arabia</span>
         </div>
+        <p className="mx-auto max-w-7xl px-4 pb-5 text-center text-[11px] leading-5 text-[#8A9BC2] sm:px-6 lg:px-8">
+          Some company-profile photographs and branded visuals are illustrative;
+          project gallery images were supplied for PRITCO&apos;s website.
+        </p>
       </div>
     </footer>
   );

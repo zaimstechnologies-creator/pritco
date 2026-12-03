@@ -11,9 +11,8 @@ const navItems = [
   { label: "Home", href: "/", key: "home" },
   { label: "About", href: "/about", key: "about" },
   { label: "Services", href: "/services", key: "services" },
-  { label: "Operations", href: "/operations", key: "operations" },
-  { label: "Documents", href: "/documents", key: "documents" },
   { label: "Clients", href: "/clients", key: "clients" },
+  { label: "Orders & Certificates", href: "/documents", key: "documents" },
   { label: "Contact", href: "/contact", key: "contact" },
 ] as const;
 
@@ -68,7 +67,7 @@ export function PritcoHeader() {
           </Link>
 
           <nav
-            className="hidden items-center gap-8 border-0 outline-none lg:flex"
+            className="hidden items-center gap-5 border-0 outline-none xl:flex"
             aria-label="Main navigation"
           >
             {navItems.map((item) => (
@@ -96,7 +95,7 @@ export function PritcoHeader() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden h-11 items-center justify-center rounded-sm bg-[#BC0009] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#E41F1B] sm:inline-flex"
+              className="hidden h-11 items-center justify-center rounded-sm bg-[#BC0009] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#E41F1B] xl:inline-flex"
             >
               Request a quotation
             </Link>
@@ -105,7 +104,7 @@ export function PritcoHeader() {
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex size-10 items-center justify-center rounded-sm border border-[#C5C6D0] bg-white text-[#1B1B1F] lg:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-sm border border-[#C5C6D0] bg-white text-[#1B1B1F] xl:hidden"
             >
               {menuOpen ? <FiX className="size-5" /> : <FiMenu className="size-5" />}
             </button>
@@ -114,7 +113,7 @@ export function PritcoHeader() {
 
         {menuOpen && (
           <nav
-            className="border-t border-[#C5C6D0] bg-white px-4 py-4 lg:hidden"
+            className="border-t border-[#C5C6D0] bg-white px-4 py-4 xl:hidden"
             aria-label="Mobile navigation"
           >
             <div className="mx-auto flex max-w-7xl flex-col">

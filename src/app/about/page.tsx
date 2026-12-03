@@ -8,11 +8,12 @@ import {
 } from "lucide-react";
 import profile04 from "@/components/assets/images/profile/profile-04.jpg";
 import { HomeAnimations, MotionReveal } from "@/components/home/HomeAnimations";
+import { Card } from "@/components/ui/card";
 
 export const metadata = {
   title: "About PRITCO | Prioritize General Trading & Contracting",
   description:
-    "Learn about PRITCO's trading and contracting work across the UAE, Saudi Arabia and Iraq.",
+    "PRITCO started as a trading operation in Dubai and carries out trading and contracting work for project clients in the UAE, Saudi Arabia and Iraq.",
 };
 
 const orderSteps = [
@@ -51,7 +52,7 @@ const documentation = [
 export default function AboutPage() {
   return (
     <HomeAnimations>
-      <main className="overflow-hidden bg-white text-[#122033]">
+      <main className="paper-grid overflow-hidden bg-white text-[#122033]">
         <section className="relative isolate overflow-hidden bg-[#09182b] text-white">
           <div className="absolute inset-0 z-0">
             <Image
@@ -71,16 +72,16 @@ export default function AboutPage() {
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-3">
                     <span className="text-[11px] font-semibold tracking-[0.16em] text-[#ffb4a9] sm:text-xs">
-                      PRITCO · EST. 2010
+                      PRITCO · ESTABLISHED 2010
                     </span>
                   </div>
                   <h1 className="font-(family-name:--font-radio-canada) text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance">
                     About PRITCO
                   </h1>
                   <p className="max-w-[58ch] text-base leading-7 text-[#b9c7df] sm:text-lg sm:leading-8">
-                    PRITCO started as a trading operation in Dubai. It now carries
-                    out trading and contracting work for project clients in the
-                    UAE, Saudi Arabia and Iraq.
+                    PRITCO started as a trading operation in Dubai. It now
+                    carries out trading and contracting work for project clients
+                    in the UAE, Saudi Arabia and Iraq.
                   </p>
                 </div>
               </MotionReveal>
@@ -115,43 +116,37 @@ export default function AboutPage() {
           </div>
 
           <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:absolute lg:inset-x-0 lg:bottom-5 lg:px-8">
-            <div className="mb-4 ml-auto flex w-fit max-w-full items-center justify-between gap-4 rounded-lg border border-white/10 bg-[#0c1b2e]/90 px-3 py-3 shadow-lg backdrop-blur-sm sm:gap-8 sm:px-4 sm:py-3.5 lg:mb-0">
+            <Card className="mb-4 ml-auto flex-row w-fit max-w-full items-center justify-between gap-4 rounded-lg border border-white/10 bg-[#0c1b2e]/90 px-3 py-3 text-white ring-white/10 shadow-lg backdrop-blur-sm sm:gap-8 sm:px-4 sm:py-3.5 lg:mb-0">
               <div className="flex items-center gap-2">
                 <ShieldCheck
                   className="size-4 shrink-0 text-[#ffb4a9]"
                   aria-hidden="true"
                 />
                 <span className="text-xs font-semibold text-white sm:text-sm">
-                  Specification-first project supply
+                  Head office · Dubai, United Arab Emirates
                 </span>
               </div>
               <span className="shrink-0 text-[11px] text-[#b9c7df] sm:text-[13px]">
-                2010–2026
+                Established 2010
               </span>
-            </div>
+            </Card>
           </div>
         </section>
 
-        <section className="border-b border-[#d6d2c8] bg-white py-16 sm:py-20 lg:py-24">
+        <section className="paper-grid border-b border-[#d6d2c8] bg-white py-16 sm:py-20 lg:py-24">
           <div className="mx-auto flex max-w-7xl flex-col gap-14 px-4 sm:px-6 lg:gap-16 lg:px-8">
-            <div
-              data-gsap-stagger
-              className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
-            >
-              <div data-gsap-reveal className="lg:pr-8">
+            <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              <div className="lg:pr-8">
                 <p className="text-[11px] font-bold tracking-[0.18em] text-[#b71412] sm:text-xs">
-                  OPERATIONAL BASIS
+                  ABOUT PRITCO
                 </p>
                 <h2 className="mt-4 max-w-[15ch] font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-[#122033] text-balance">
-                  Built around purchase-order precision and on-date delivery.
+                  How work is handled, order by order.
                 </h2>
                 <div className="mt-6 h-1 w-16 bg-[#b71412]" />
               </div>
 
-              <div
-                data-gsap-reveal
-                className="space-y-5 text-base leading-7 text-[#20314a] sm:text-[17px] sm:leading-8"
-              >
+              <div className="space-y-5 text-base leading-7 text-[#20314a] sm:text-[17px] sm:leading-8">
                 <p>
                   Most of the work comes from large construction and energy
                   projects: refinery and gas work in Iraq, the Jafurah gas
@@ -201,23 +196,20 @@ export default function AboutPage() {
                 </h2>
               </div>
               <p className="text-sm leading-6 text-[#b9c7df] sm:text-base sm:leading-7">
-                Every engagement moves through four verifiable stages—from
-                formal specification quote to inspected delivery with full
-                documentation.
+                Prices are quoted against the client&apos;s specification.
+                Work proceeds on a purchase order or contract. Delivery and
+                documents follow the terms stated by the client.
               </p>
             </MotionReveal>
 
-            <div
-              data-gsap-stagger
-              className="mt-8 grid border-l border-white/15 sm:grid-cols-2 lg:grid-cols-4"
-            >
+            <div className="mt-8 grid border-l border-white/15 sm:grid-cols-2 lg:grid-cols-4">
               {orderSteps.map((step) => {
                 const Icon = step.icon;
                 return (
-                  <article
+                  <Card
+                    role="article"
                     key={step.number}
-                    data-gsap-reveal
-                    className="group min-h-65 border-r border-b border-white/15 p-5 transition-colors duration-300 hover:bg-white/4.5 sm:min-h-70 sm:p-6"
+                    className="group gap-0 min-h-65 rounded-none border-r border-b border-white/15 bg-[#09182b] p-5 text-white ring-white/15 transition-colors duration-300 hover:bg-white/4.5 sm:min-h-70 sm:p-6"
                   >
                     <div className="flex items-start justify-between">
                       <span className="text-xs font-bold tracking-[0.16em] text-white/55 sm:text-[13px]">
@@ -241,17 +233,20 @@ export default function AboutPage() {
                     <p className="mt-3 text-sm leading-6 text-white/70 sm:text-[15px] sm:leading-7">
                       {step.text}
                     </p>
-                  </article>
+                  </Card>
                 );
               })}
             </div>
           </div>
         </section>
 
-        <section className="border-b border-[#d6d2c8] bg-[#f7f6f2] py-16 sm:py-20 lg:py-24">
+        <section className="paper-grid border-b border-[#d6d2c8] bg-[#f7f6f2] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto flex max-w-7xl justify-center px-4 sm:px-6 lg:px-8">
             <MotionReveal className="w-full max-w-3xl">
-              <article className="flex h-full flex-col justify-between gap-8 border border-[#d6d2c8] bg-white p-7 sm:p-9">
+              <Card
+                role="article"
+                className="flex h-full flex-col justify-between gap-8 rounded-none border border-[#d6d2c8] bg-white p-7 sm:p-9"
+              >
                 <div>
                   <p className="text-[11px] font-bold tracking-[0.18em] text-[#b71412] sm:text-xs">
                     SCOPE &amp; DISCIPLINE
@@ -269,9 +264,10 @@ export default function AboutPage() {
                 </div>
                 <div className="flex items-center gap-2 border-t border-[#d6d2c8] pt-5 text-[13px] font-semibold text-[#0b2553] sm:text-sm">
                   <CheckCircle2 className="size-4" aria-hidden="true" />
-                  Declined transparently at quotation stage
+                  If a requirement falls outside the listed services, PRITCO
+                  will say so at quotation stage rather than take the order.
                 </div>
-              </article>
+              </Card>
             </MotionReveal>
           </div>
         </section>

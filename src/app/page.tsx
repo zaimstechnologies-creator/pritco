@@ -2,69 +2,101 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Building2,
+  CarFront,
+  Boxes,
   CheckCircle2,
   ClipboardList,
+  Droplets,
+  Factory,
+  Globe2,
   PackageCheck,
+  ShieldCheck,
   Truck,
 } from "lucide-react";
 import { HomeAnimations, MotionReveal } from "@/components/home/HomeAnimations";
 import { HomeImageCarousel } from "@/components/home/HomeImageCarousel";
+import { HomeProjectPhotos } from "@/components/home/HomeProjectPhotos";
 import { CompanyLogoCarousel } from "@/components/home/CompanyLogoCarousel";
+import { Card } from "@/components/ui/card";
 import profile01 from "@/components/assets/images/profile/profile-01.jpg";
-import profile03 from "@/components/assets/images/profile/profile-03.jpg";
-import profile04 from "@/components/assets/images/profile/profile-04.jpg";
-import profile06 from "@/components/assets/images/profile/profile-06.jpg";
-import profile08 from "@/components/assets/images/profile/profile-08.jpg";
 
 const sectors = [
-  [
-    "Oil & Gas",
-    "Pipes, valves, tools, safety equipment, and electrical and mechanical components.",
-    profile03,
-  ],
-  [
-    "Concrete Production",
-    "Basrah batch plant, laboratory, mixers, pumps and tankers for continuous pours.",
-    profile06,
-  ],
-  [
-    "Construction & Civil Works",
-    "Industrial tanks, excavation, road works, electrical work and prefab facilities.",
-    profile08,
-  ],
-  [
-    "Global Procurement",
-    "Import, export, logistics coordination and materials sourced against orders.",
-    profile04,
-  ],
+  {
+    title: "Oil & Gas",
+    description:
+      "Supply of valves, pipes, tools, safety equipment and electrical and mechanical components for oil and gas projects.",
+    icon: Factory,
+  },
+  {
+    title: "Concrete Production and Supply",
+    description:
+      "PRITCO operates its own batch plant in the Basrah area of Iraq, with automated batching, an on-site laboratory and its own mixer and pump fleet.",
+    icon: Boxes,
+  },
+  {
+    title: "Construction and Civil Works",
+    description:
+      "Industrial tank construction, construction and supply projects, electrical work, civil excavation and road works, and prefab facility installations.",
+    icon: Building2,
+  },
+  {
+    title: "Fleet and Equipment Rental",
+    description:
+      "Concrete pumps, mixer trucks and water tankers, plus car and equipment rentals.",
+    icon: Truck,
+  },
+  {
+    title: "Water and Waste",
+    description:
+      "RO and wastewater treatment plants, gas and water treatment systems, waste management and jetting services, and cathodic protection.",
+    icon: Droplets,
+  },
+  {
+    title: "Import, Export and Procurement",
+    description:
+      "Import and export, procurement against contracts and purchase orders, international trading and logistics coordination.",
+    icon: Globe2,
+  },
+  {
+    title: "Automotive",
+    description: "Auto spare parts supply, and car and equipment rentals.",
+    icon: CarFront,
+  },
+  {
+    title: "Defence Supply",
+    description:
+      "Defence-related material supply, including cameras, radar systems, C4ISR equipment and drones.",
+    icon: ShieldCheck,
+  },
 ] as const;
 const steps = [
   [
     ClipboardList,
-    "Quote to specification",
-    "We quote against the client’s stated specification and delivery requirements.",
+    "Quotation first",
+    "Prices are quoted against the client's specification. The Hyundai E&C order in the appendix, for example, was placed against PRITCO's quotation dated 16 December 2023.",
   ],
   [
     PackageCheck,
     "Order in writing",
-    "Work proceeds on a purchase order or contract with agreed scope and terms.",
+    "Work proceeds on a purchase order or contract. Four orders are reproduced in full in the appendix.",
   ],
   [
     Truck,
     "Delivery as specified",
-    "Materials move to the named site, port or destination with instructed packing.",
+    "Delivery terms are those on the order - DDP, DAP to site, or delivery to a named port or site - with packing as instructed by the client.",
   ],
   [
     CheckCircle2,
     "Documents on delivery",
-    "Delivery notes, tax invoices and test certificates are supplied where required.",
+    "Test certificates are provided where the order requires them, as on the Teega Kapal pipe order, and deliveries are inspected by the client on arrival, as set out on the HDGSK JV order.",
   ],
 ] as const;
 
 export default function Home() {
   return (
     <HomeAnimations>
-      <main className="overflow-hidden bg-[#FAF8FD] text-[#122033]">
+      <main className="paper-grid overflow-hidden bg-[#FAF8FD] text-[#122033]">
         <section className="relative isolate min-h-155 overflow-hidden bg-[#09182b] text-white sm:min-h-165">
           <Image
             src={profile01}
@@ -82,16 +114,17 @@ export default function Home() {
                   PRITCO · SINCE 2010
                 </p>
                 <h1 className="mt-5 font-(family-name:--font-radio-canada) text-[clamp(2.5rem,6vw,4.8rem)] leading-[.95] font-semibold tracking-[-.06em]">
-                  Trusted globally.
+                  Trusted Globally.
                   <br />
-                  Building the future
+                  Building the Future
                   <br />
-                  with excellence.
+                  with Excellence.
                 </h1>
                 <p className="mt-5 max-w-115 text-[15px] leading-6 text-white/80 sm:text-[17px] sm:leading-7">
-                  Trading and contracting for energy and construction projects,
-                  managed from Dubai and delivered across the UAE, Iraq and
-                  Saudi Arabia.
+                  PRITCO is a trading and contracting company with its head
+                  office in Dubai. It was established in 2010 and works mainly
+                  for energy and construction projects in the United Arab
+                  Emirates, Iraq and Saudi Arabia.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link
@@ -123,13 +156,13 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="border-b border-[#d6d2c8] bg-white">
+        <section className="paper-grid border-b border-[#d6d2c8] bg-white">
           <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#d6d2c8] px-5 sm:grid-cols-4 sm:divide-y-0 sm:px-8 lg:px-12">
             {[
-              ["2010", "Established in Dubai"],
+              ["2010", "Established"],
               ["24", "BOC-approved fleet units"],
-              ["4", "Purchase orders in profile"],
-              ["29.13%", "ICV certificate score"],
+              ["4", "Purchase orders in the appendix"],
+              ["725054", "Dubai licence number"],
             ].map(([value, label]) => (
               <div key={label} className="px-4 py-7 sm:px-7">
                 <p className="font-(family-name:--font-radio-canada) text-3xl font-semibold">
@@ -142,10 +175,13 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section className="bg-[#FAF8FD] text-[#122033]">
+        <section className="paper-grid bg-[#FAF8FD] text-[#122033]">
           <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
             <MotionReveal className="mx-auto max-w-5xl">
-              <article className="border border-[#d6d2c8] border-t-4 border-t-[#cf342d] bg-white p-6 sm:p-9 lg:p-12">
+              <Card
+                role="article"
+                className="gap-0 rounded-none border border-[#d6d2c8] border-t-4 border-t-[#cf342d] bg-white p-6 sm:p-9 lg:p-12"
+              >
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-[#cf342d]" aria-hidden="true" />
                   <p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b] sm:text-xs">
@@ -178,63 +214,52 @@ export default function Home() {
                     Prioritize General Trading LLC
                   </p>
                 </footer>
-              </article>
+              </Card>
             </MotionReveal>
           </div>
         </section>
-        <section className="border-b border-[#d6d2c8] bg-[#FAF8FD] py-14 sm:py-18">
+        <section className="paper-grid border-b border-[#d6d2c8] bg-[#FAF8FD] py-14 sm:py-18">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
             <p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b]">
-              CLIENT IDENTIFICATION
+              CLIENT LOGOS
             </p>
             <h2 className="mt-3 font-(family-name:--font-radio-canada) text-3xl font-semibold tracking-[-.04em]">
-              Companies listed in our profile
+              Client logos
             </h2>
             <CompanyLogoCarousel />
-            <p className="mt-4 text-[12px] leading-5 text-[#62645f]">
-              Logos are reproduced from the company profile for identification
-              only.
-            </p>
           </div>
         </section>
+        <HomeProjectPhotos />
         <section id="capabilities" className="py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
             <MotionReveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
                 <p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b]">
-                  WHAT WE DO
+                  SECTORS
                 </p>
                 <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.3rem)] leading-[1.04] font-semibold tracking-[-.045em]">
-                  Practical supply and
-                  <br />
-                  project support.
+                  Sectors.
                 </h2>
               </div>
             </MotionReveal>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {sectors.map(([title, description, image]) => (
-                <article
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {sectors.map(({ title, description, icon: Icon }) => (
+                <Card
+                  role="article"
                   key={title}
-                  className="group overflow-hidden border border-[#d6d2c8] bg-white transition duration-300 ease-out hover:-translate-y-1 hover:border-[#cf342d]/50 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group gap-0 rounded-none border border-[#d6d2c8] bg-white p-5 sm:p-6"
                 >
-                  <div className="relative h-52 overflow-hidden">
-                    <Image
-                      src={image}
-                      alt=""
-                      fill
-                      sizes="(max-width:640px) 100vw,50vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-(family-name:--font-radio-canada) text-2xl font-semibold transition-colors duration-300 group-hover:text-[#b71412]">
-                      {title}
-                    </h3>
-                    <p className="mt-2 text-[13px] leading-6 text-[#62645f]">
-                      {description}
-                    </p>
-                  </div>
-                </article>
+                  <Icon
+                    className="size-5 text-[#b32f2b]"
+                    aria-hidden="true"
+                  />
+                  <h3 className="mt-4 font-(family-name:--font-radio-canada) text-xl font-semibold transition-colors duration-300 group-hover:text-[#b71412] sm:text-2xl">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-6 text-[#62645f]">
+                    {description}
+                  </p>
+                </Card>
               ))}
             </div>
           </div>
@@ -242,20 +267,16 @@ export default function Home() {
         <section className="bg-[#0c1b2e] py-16 text-white sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
             <MotionReveal>
-              <p className="text-[10px] font-bold tracking-[.2em] text-[#e7a18d]">
-                HOW AN ORDER IS HANDLED
-              </p>
               <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.3rem)] leading-[1.04] font-semibold tracking-[-.045em]">
-                Clear terms from
-                <br />
-                quotation to delivery.
+                How an order is handled.
               </h2>
             </MotionReveal>
             <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4">
               {steps.map(([Icon, title, description], index) => (
-                <article
+                <Card
+                  role="article"
                   key={title}
-                  className="border-t border-white/20 p-5 first:pl-0 lg:border-l lg:first:border-l-0"
+                  className="gap-0 rounded-none border-t border-white/20 bg-[#0c1b2e] p-5 text-white ring-white/15 first:pl-0 lg:border-l lg:first:border-l-0"
                 >
                   <p className="text-sm tracking-widest text-[#e7a18d]">
                     0{index + 1}
@@ -267,29 +288,9 @@ export default function Home() {
                   <p className="mt-2 text-[13px] leading-6 text-white/65">
                     {description}
                   </p>
-                </article>
+                </Card>
               ))}
             </div>
-          </div>
-        </section>
-        <section className="bg-[#cf342d] text-white">
-          <div className="mx-auto flex max-w-7xl flex-col gap-7 px-5 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-12">
-            <div>
-              <p className="text-[10px] font-bold tracking-[.2em] text-white/75">
-                PROJECT ENQUIRIES
-              </p>
-              <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.5rem)] leading-[1.04] font-semibold tracking-[-.045em]">
-                Tell us the specification,
-                <br />
-                quantity, location and date.
-              </h2>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-14 items-center justify-between gap-10 bg-white px-5 text-[12px] font-bold tracking-[.04em] text-[#122033]"
-            >
-              CONTACT HEAD OFFICE <ArrowUpRight className="size-4" />
-            </Link>
           </div>
         </section>
       </main>

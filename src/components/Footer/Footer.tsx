@@ -17,8 +17,8 @@ const columns = [
     title: "Services",
     links: [
       { label: "All services", href: "/services" },
-      { label: "Concrete production", href: "/services#concrete" },
-      { label: "Fleet register", href: "/services#fleet" },
+      { label: "Concrete production", href: "/operations#concrete" },
+      { label: "Fleet register", href: "/operations#fleet" },
       { label: "Defence supply", href: "/services#defence-supply" },
     ],
   },

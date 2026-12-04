@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
-import { BadgeCheck, FileText, ListChecks, Receipt } from "lucide-react";
-import { HomeAnimations } from "@/components/home/HomeAnimations";
+import { ChapterOpener, type Fact } from "@/components/chapter/ChapterOpener";
+import { PageMotion } from "@/components/chapter/PageMotion";
+import { SectionHead } from "@/components/chapter/parts";
 import { DocumentGrid } from "@/components/documents/DocumentGrid";
 import appendixA from "@/components/assets/images/documents/appendix-a.jpg";
 import appendixB from "@/components/assets/images/documents/appendix-b.jpg";
@@ -22,8 +23,6 @@ type DocumentRecord = {
   slug: string;
   /** Group heading in the orders section. */
   category?: "Purchase orders" | "Supporting documents";
-  /** Name used in the page index. */
-  short: string;
   kind: string;
   title: string;
   issuer: string;
@@ -41,7 +40,6 @@ type DocumentRecord = {
 const certificates: readonly DocumentRecord[] = [
   {
     slug: "icv-certificate",
-    short: "ICV certificate",
     kind: "Certificate",
     title: "In-Country Value (ICV) Certificate",
     issuer: "ICV programme, verified by Humaid Al Kaabi Accounts Audit",
@@ -62,10 +60,10 @@ const certificates: readonly DocumentRecord[] = [
       ["Company business", "Service Provider"],
       ["Financial year end date", "31.12.2024"],
       ["Certificate issued based on", "ICV Version 3.0"],
-      ["Signed on behalf of Supplier", "Zain Ul Hassan Abdul Razzaq - Owner"],
+      ["Signed on behalf of Supplier", "Zain Ul Hassan Abdul Razzaq, Owner"],
       [
         "Verified as per ICV Agreed Upon Procedures (AUP)",
-        "Humaid Al Kaabi - Approver, Humaid Al Kaabi Accounts Audit, on behalf of the Certification Body",
+        "Humaid Al Kaabi, Approver, Humaid Al Kaabi Accounts Audit, on behalf of the Certification Body",
       ],
     ],
     image: appendixG,
@@ -73,9 +71,8 @@ const certificates: readonly DocumentRecord[] = [
   },
   {
     slug: "vat-certificate",
-    short: "VAT registration",
     kind: "Certificate",
-    title: "VAT Registration Certificate - United Arab Emirates",
+    title: "VAT Registration Certificate, United Arab Emirates",
     issuer: "Federal Tax Authority",
     date: "Issued 07/02/2024",
     shows:
@@ -89,13 +86,13 @@ const certificates: readonly DocumentRecord[] = [
     details: [
       [
         "Issuing authority",
-        "Federal Tax Authority - Certificate of Registration for Value Added Tax in the United Arab Emirates, issued under Art. 4 of Federal Decree-Law No. 13 of 2016",
+        "Federal Tax Authority: Certificate of Registration for Value Added Tax in the United Arab Emirates, issued under Art. 4 of Federal Decree-Law No. 13 of 2016",
       ],
       ["Legal name of entity (English)", "PRIORITIZE GENERAL TRADING LLC"],
       ["Registered address", "R1008-1, Ras Al Khor Industrial Third, Ras Al Khor, Dubai, 300526, Dubai"],
       [
         "Branch / licence listed",
-        "PRIORITIZE GENERAL TRADING L.L.C - License Number 725054, License Issuing Authority: Dubai Economy and Tourism",
+        "PRIORITIZE GENERAL TRADING L.L.C, License Number 725054; License Issuing Authority: Dubai Economy and Tourism",
       ],
     ],
     image: appendixH,
@@ -106,9 +103,8 @@ const orders: readonly DocumentRecord[] = [
   {
     slug: "hdgsk-jv-order",
     category: "Purchase orders",
-    short: "HDGSK JV, Karbala",
     kind: "Purchase order",
-    title: "HDGSK JV - Karbala Refinery Project (KRP), Iraq",
+    title: "HDGSK JV, Karbala Refinery Project (KRP), Iraq",
     issuer: "HDGSK JV (Hyundai E&C, GS E&C and SK E&C)",
     date: "Date blurred on the copy",
     shows:
@@ -131,9 +127,8 @@ const orders: readonly DocumentRecord[] = [
   {
     slug: "teega-kapal-order",
     category: "Purchase orders",
-    short: "Teega Kapal International",
     kind: "Purchase order",
-    title: "Teega Kapal International Sdn. Bhd. - PO No. 2024-0404202400005",
+    title: "Teega Kapal International Sdn. Bhd., PO No. 2024-0404202400005",
     issuer: "Teega Kapal International Sdn. Bhd.",
     date: "04/04/2024",
     shows:
@@ -150,7 +145,7 @@ const orders: readonly DocumentRecord[] = [
       ],
       [
         "Items",
-        "Pipe, B36.10M, BE, A672 Gr.C65, CL.12, EFW - Size 18, SHC 1: S-20; Size 24, SHC 1: S-STD; Size 26, SHC 1: S-XS. Unit: metre.",
+        "Pipe, B36.10M, BE, A672 Gr.C65, CL.12, EFW. Size 18, SHC 1: S-20; Size 24, SHC 1: S-STD; Size 26, SHC 1: S-XS. Unit: metre.",
       ],
       [
         "Terms on the order",
@@ -162,9 +157,8 @@ const orders: readonly DocumentRecord[] = [
   {
     slug: "samsung-ct-order",
     category: "Purchase orders",
-    short: "Samsung C&T, Abu Dhabi",
     kind: "Purchasing order",
-    title: "Samsung C&T - Purchasing Order No. 0200",
+    title: "Samsung C&T Purchasing Order No. 0200",
     issuer: "Samsung C&T",
     date: "October 2022",
     shows:
@@ -191,9 +185,8 @@ const orders: readonly DocumentRecord[] = [
   {
     slug: "hyundai-ec-order",
     category: "Purchase orders",
-    short: "Hyundai E&C, Jafurah",
     kind: "Purchase order",
-    title: "Hyundai E&C - PO No. SACE-GEN-CAMP-0091",
+    title: "Hyundai E&C PO No. SACE-GEN-CAMP-0091",
     issuer: "Branch of Hyundai Engineering & Construction Co., Ltd., Al Khobar",
     date: "31-Dec-2023",
     shows:
@@ -217,7 +210,6 @@ const orders: readonly DocumentRecord[] = [
   {
     slug: "hyundai-ec-scope",
     category: "Supporting documents",
-    short: "Hyundai E&C scope of supply",
     kind: "Scope of supply",
     title: "Scope of supply for PO No. SACE-GEN-CAMP-0091",
     issuer: "Hyundai E&C",
@@ -242,7 +234,6 @@ const orders: readonly DocumentRecord[] = [
   {
     slug: "pritco-quotation",
     category: "Supporting documents",
-    short: "PRITCO quotation to Hyundai",
     kind: "Quotation",
     title: "PRITCO quotation to Hyundai Engineering & Construction Co., Ltd.",
     issuer: "Prioritize General Trading LLC",
@@ -259,7 +250,7 @@ const orders: readonly DocumentRecord[] = [
       ["Goods", "1000W PA mixer amplifier with siren system (SAST) and horn speakers"],
       [
         "Letterhead",
-        "Head office address AF11, First Floor, Block 1-A - Samari Retail - Ras Al Khor Industrial Area 3 - Dubai, and phone +971 4 294 0020",
+        "Head office address AF11, First Floor, Block 1-A, Samari Retail, Ras Al Khor Industrial Area 3, Dubai, and phone +971 4 294 0020",
       ],
       ["Referred to in", "Hyundai E&C PO No. SACE-GEN-CAMP-0091 and its scope of supply"],
     ],
@@ -267,177 +258,88 @@ const orders: readonly DocumentRecord[] = [
   },
 ];
 
-const allDocuments = [...orders, ...certificates];
+const facts: Fact[] = [
+  { value: "4", label: "Purchase orders from project clients", count: true },
+  { value: "2", label: "Supporting documents", count: true },
+  { value: "2", label: "Registration certificates", count: true },
+  { value: "29.13%", label: "ICV score", count: true },
+];
 
 const registration = [
-  { label: "Dubai licence", value: "No. 725054", note: "Dubai Economy and Tourism" },
+  { label: "Dubai licence", value: "725054", note: "Dubai Economy and Tourism" },
   { label: "VAT TRN", value: "100290256500003", note: "Effective 01/01/2018" },
-  { label: "ICV certificate", value: "No. 142886", note: "Score 29.13%" },
+  { label: "ICV certificate", value: "142886", note: "Score 29.13%" },
 ] as const;
-
-const orderGroups = [
-  {
-    title: "Purchase orders",
-    intro: "Orders placed with Prioritize General Trading LLC by project clients.",
-  },
-  {
-    title: "Supporting documents",
-    intro: "The scope of supply and PRITCO quotation behind the Hyundai E&C order.",
-  },
-] as const;
-
-const kindIcon = {
-  Certificate: BadgeCheck,
-  "Purchase order": FileText,
-  "Purchasing order": FileText,
-  "Scope of supply": ListChecks,
-  Quotation: Receipt,
-} as const;
-
-function SectionHeading({ id, title, intro }: { id: string; title: string; intro: string }) {
-  return (
-    <div className="max-w-3xl">
-      <h2
-        id={id}
-        className="type-h2 text-primary"
-      >
-        {title}
-      </h2>
-      <p className="type-lead mt-3 text-muted-foreground">{intro}</p>
-    </div>
-  );
-}
 
 export default function DocumentsPage() {
   return (
-    <HomeAnimations>
-      <main className="paper-grid text-foreground">
-        {/* Intro and document index */}
-        <section className="bg-navy-deep text-white">
-          <div className="container-page pt-14 pb-12 sm:pt-20">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
-                <h1 className="type-display">
-                  Orders and certificates
-                </h1>
-                <p className="type-lead mt-5 max-w-2xl text-white/80">
-                  Four purchase orders and two registration certificates, reproduced as
-                  provided by PRITCO. Select any document to see it full size with its
-                  details.
-                </p>
+    <main className="paper-grid text-primary">
+      <PageMotion />
+      <ChapterOpener
+        title="Purchase orders and registration certificates."
+        lead="Four purchase orders from project clients, the documents behind one of them, and PRITCO's UAE registration certificates. Select any document to see it full size with its details."
+        image={appendixG}
+        imageAlt="In-Country Value certificate No. 142886 issued to Prioritize General Trading L.L.C, showing an ICV score of 29.13%"
+        imageFit="contain"
+        caption="Prices and some contact details are blurred in the originals and remain blurred here."
+        links={[
+          { label: "Purchase orders", href: "#orders" },
+          { label: "Certificates", href: "#certificates" },
+        ]}
+        facts={facts}
+      />
+
+      {/* Orders */}
+      <section id="orders" aria-labelledby="orders-heading" className="scroll-mt-24 py-24 sm:py-32">
+        <div className="container-page">
+          <SectionHead id="orders-heading" title="Orders placed by project clients.">
+            <p>
+              Four purchase orders placed with Prioritize General Trading LLC,
+              with the scope of supply and quotation behind the Hyundai E&amp;C
+              order. Prices are blurred in the copies, so no order values are
+              stated.
+            </p>
+          </SectionHead>
+
+          <div className="mt-14">
+            <DocumentGrid items={orders} />
+          </div>
+        </div>
+      </section>
+
+      {/* Certificates */}
+      <section id="certificates" aria-labelledby="certificates-heading" className="scroll-mt-24 border-t border-primary/12 bg-white/70 py-24 sm:py-32">
+        <div className="container-page">
+          <SectionHead id="certificates-heading" title="Certificates and registration.">
+            <p>
+              PRITCO (Prioritize General Trading &amp; Contracting) trades as
+              Prioritize General Trading LLC in the UAE. The details below are
+              taken from the certificates themselves.
+            </p>
+          </SectionHead>
+
+          <dl data-file="children" className="mt-14 grid border-t border-primary/15 sm:grid-cols-3">
+            {registration.map(({ label, value, note }, i) => (
+              <div key={label} className={`flex flex-col border-b border-primary/15 py-7 ${i ? "sm:border-l sm:pl-6" : "sm:pr-6"}`}>
+                <dt className="order-2 mt-1.5 text-[14px] text-muted-foreground">
+                  {label}, {note}
+                </dt>
+                <dd className="type-row order-1 text-primary tabular-nums">{value}</dd>
               </div>
-              <p className="text-[15px] leading-7 text-white/65 lg:col-span-5">
-                Prices and some contact details are blurred in the originals held by
-                PRITCO and remain blurred here.
-              </p>
-            </div>
+            ))}
+          </dl>
 
-            <nav aria-label="Documents on this page" className="mt-12">
-              <h2 className="text-[15px] font-semibold text-white/70">
-                {allDocuments.length} documents
-              </h2>
-              <ul className="mt-4 grid gap-px overflow-hidden rounded-sm bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
-                {allDocuments.map((doc) => {
-                  const Icon = kindIcon[doc.kind as keyof typeof kindIcon] ?? FileText;
-                  return (
-                    <li key={doc.slug} className="bg-navy-deep">
-                      <a
-                        href={`#${doc.slug}`}
-                        className="group flex min-h-16 items-center gap-4 px-4 py-3 transition-colors duration-200 hover:bg-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
-                      >
-                        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-sm bg-secondary">
-                          <Icon aria-hidden="true" className="size-4.5" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-[13px] text-white/65">{doc.kind}</span>
-                          <span className="block text-[15px] font-semibold">{doc.short}</span>
-                        </span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+          <div className="mt-14">
+            <DocumentGrid items={certificates} />
           </div>
-          <div aria-hidden="true" className="h-1 bg-secondary" />
-        </section>
 
-        {/* Orders, grouped by category */}
-        <section
-          id="orders"
-          aria-labelledby="orders-heading"
-          className="scroll-mt-24 section-y"
-        >
-          <div className="container-page">
-            <SectionHeading
-              id="orders-heading"
-              title="Purchase orders"
-              intro="Four purchase orders placed with Prioritize General Trading LLC, and the documents behind one of them. Prices in the copies held by PRITCO are blurred, so no order values are stated."
-            />
-            {orderGroups.map((group) => {
-              const items = orders.filter((doc) => doc.category === group.title);
-              const headingId = `${group.title.toLowerCase().replace(/\s+/g, "-")}-heading`;
-              return (
-                <div key={group.title} aria-labelledby={headingId} role="group" className="mt-12">
-                  <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b pb-3">
-                    <h3 id={headingId} className="type-h3 text-primary">
-                      {group.title}{" "}
-                      <span className="text-base font-normal text-muted-foreground">
-                        ({items.length})
-                      </span>
-                    </h3>
-                    <p className="text-[15px] text-muted-foreground">{group.intro}</p>
-                  </div>
-                  <DocumentGrid items={items} />
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Certificates */}
-        <section
-          id="certificates"
-          aria-labelledby="certificates-heading"
-          className="scroll-mt-24 section-y"
-        >
-          <div className="container-page">
-            <SectionHeading
-              id="certificates-heading"
-              title="Certificates and registration"
-              intro="The details below are taken from the certificates themselves. Both certificates are reproduced in full."
-            />
-            {/* Registration, as printed on the certificates */}
-            <dl className="mt-10 grid gap-4 sm:grid-cols-3">
-              {registration.map(({ label, value, note }) => (
-                <div key={label} className="surface flex flex-col border-t-2 border-secondary px-5 py-5">
-                  <dt className="order-1 text-[13px] text-muted-foreground">{label}</dt>
-                  <dd className="order-2 mt-1 font-(family-name:--font-display) text-xl font-semibold text-primary">
-                    {value}
-                  </dd>
-                  <dd className="order-3 mt-0.5 text-[13px] text-muted-foreground">{note}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
-              <span className="font-medium text-foreground">
-                PRITCO - Prioritize General Trading &amp; Contracting.
-              </span>{" "}
-              Trading as Prioritize General Trading LLC in the UAE.
-            </p>
-
-            <div className="mt-12">
-              <DocumentGrid items={certificates} />
-            </div>
-
-            <p className="mt-12 max-w-3xl text-[13px] leading-5 text-muted-foreground">
-              Branded visuals and some photographs on this site are illustrative and are
-              not photographs of PRITCO sites. Project gallery photographs were supplied
-              by PRITCO.
-            </p>
-          </div>
-        </section>
-      </main>
-    </HomeAnimations>
+          <p className="mt-14 max-w-3xl text-[14px] leading-6 text-muted-foreground">
+            Branded visuals and some photographs on this site are illustrative and
+            are not photographs of PRITCO sites. Project gallery photographs were
+            supplied by PRITCO.
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }

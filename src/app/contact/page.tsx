@@ -1,7 +1,8 @@
-import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { HomeAnimations, MotionReveal } from "@/components/home/HomeAnimations";
-import { Card } from "@/components/ui/card";
+import profile02 from "@/components/assets/images/profile/profile-02.jpg";
+import { ChapterOpener } from "@/components/chapter/ChapterOpener";
+import { ContactBoard } from "@/components/chapter/ContactBoard";
+import { PageMotion } from "@/components/chapter/PageMotion";
+import { SectionHead } from "@/components/chapter/parts";
 
 export const metadata = {
   title: "Contact and Offices | PRITCO",
@@ -9,224 +10,103 @@ export const metadata = {
     "Contact PRITCO's Dubai head office for material supply, concrete and fleet requirements, construction, manpower, transport, procurement, automotive, rental and defence-related supply.",
 };
 
-const companyDetails = [
-  ["Full name", "PRITCO - Prioritize General Trading & Contracting"],
+const identification = [
+  ["Full name", "PRITCO (Prioritize General Trading & Contracting)"],
   ["Trading name (UAE)", "Prioritize General Trading LLC"],
-  ["Established", "2010"],
-  ["Dubai licence", "No. 725054 - Dubai Economy and Tourism"],
+  ["Tagline", "Trusted Globally. Building the Future with Excellence. Since 2010."],
+  ["Dubai licence", "No. 725054, Dubai Economy and Tourism"],
   ["VAT TRN", "100290256500003"],
 ] as const;
 
-const workLocations = [
-  "Turkey",
-  "Iraq",
-  "Saudi Arabia",
-  "China",
-  "Japan",
-  "Korea",
-  "Canada",
-  "Pakistan",
+const otherContacts = [
+  { label: "info@pritcoglobal.com", href: "mailto:info@pritcoglobal.com" },
+  { label: "www.pritcoglobal.com", href: "https://www.pritcoglobal.com", external: true },
+  { label: "+90 552 854 83 84", href: "tel:+905528548384" },
 ] as const;
+
+const locations = ["Turkey", "Iraq", "Saudi Arabia", "China", "Japan", "Korea", "Canada", "Pakistan"] as const;
 
 export default function ContactPage() {
   return (
-    <HomeAnimations>
-      <main className="paper-grid text-primary">
-        <section className="bg-navy-deep text-white section-y">
-          <MotionReveal className="container-page">
-            <p className="type-eyebrow text-red-soft">
-              CONTACT AND OFFICES
-            </p>
-            <h1 className="type-display mt-4 max-w-4xl">
-              Head office: Dubai, United Arab Emirates.
-            </h1>
-            <p className="type-lead mt-5 max-w-3xl text-white/80">
-              For material supply, concrete and fleet requirements in Iraq,
-              construction and supply projects, manpower, transport,
-              procurement, automotive and rental, or defence-related supply,
-              contact the head office.
-            </p>
-          </MotionReveal>
-        </section>
+    <main className="paper-grid text-primary">
+      <PageMotion />
+      <ChapterOpener
+        title="Head office: Dubai, United Arab Emirates."
+        lead="For material supply, concrete and fleet requirements in Iraq, construction and supply projects, manpower, transport, procurement, automotive and rental, or defence-related supply, contact the head office."
+        image={profile02}
+        imageAlt="Dubai Marina at night, seen from above"
+        caption="Dubai Marina at night. PRITCO's head office is in Dubai, at Ras Al Khor Industrial Area 3."
+        links={[
+          { label: "Head office", href: "#head-office" },
+          { label: "Company identification", href: "#identification" },
+          { label: "Other locations", href: "#locations" },
+        ]}
+      />
 
-        <section className="section-y">
-          <div className="container-page grid gap-8 lg:grid-cols-[1.2fr_.8fr] lg:gap-12">
-            <MotionReveal>
-              <Card
-                role="article"
-                className="surface ring-0 gap-0 p-6 sm:p-8"
-              >
-                <p className="type-eyebrow text-secondary">
-                  HEAD OFFICE
-                </p>
-                <h2 className="type-h3 mt-3 text-primary sm:text-2xl">
-                  Dubai, United Arab Emirates
-                </h2>
-                <div className="mt-6 space-y-5 border-t border-border pt-5">
-                  <p className="flex items-start gap-3 text-[15px] leading-7 text-foreground">
-                    <MapPin
-                      className="mt-0.5 size-5 shrink-0 text-secondary"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      Office AF11, First Floor, Block 1-A - Samari Retail - Ras
-                      Al Khor Industrial Area 3 - Dubai, United Arab Emirates
-                    </span>
-                  </p>
-                  <a
-                    className="flex items-center gap-3 text-[15px] font-semibold text-primary transition-colors hover:text-secondary"
-                    href="tel:+97142940020"
-                  >
-                    <Phone
-                      className="size-5 shrink-0 text-secondary"
-                      aria-hidden="true"
-                    />
-                    +971 4 294 0020
-                  </a>
-                  <a
-                    className="flex items-center gap-3 text-[15px] font-semibold text-primary transition-colors hover:text-secondary"
-                    href="mailto:Info@pgtae.com"
-                  >
-                    <Mail
-                      className="size-5 shrink-0 text-secondary"
-                      aria-hidden="true"
-                    />
-                    Info@pgtae.com
-                  </a>
-                  <a
-                    className="flex items-center gap-3 text-[15px] font-semibold text-primary transition-colors hover:text-secondary"
-                    href="https://www.pgtae.com"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <ArrowUpRight
-                      className="size-5 shrink-0 text-secondary"
-                      aria-hidden="true"
-                    />
-                    www.pgtae.com
-                  </a>
-                </div>
-                <div className="mt-7 border-t border-border pt-5">
-                  <a
-                    href="mailto:Info@pgtae.com?subject=Quotation%20request"
-                    className="btn btn-primary"
-                  >
-                    Email head office <ArrowUpRight className="size-4" />
-                  </a>
-                </div>
-              </Card>
-            </MotionReveal>
+      <ContactBoard />
 
-            <MotionReveal className="space-y-5">
-              <Card
-                role="article"
-                className="surface ring-0 gap-0 p-6 sm:p-7"
-              >
-                <h2 className="type-h3 text-primary">
-                  Company identification
-                </h2>
-                <dl className="mt-4 divide-y divide-border border-y border-border">
-                  {companyDetails.map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="grid gap-1 py-3 sm:grid-cols-[120px_1fr] sm:gap-4"
-                    >
-                      <dt className="text-[13px] font-semibold text-primary">
-                        {label}
-                      </dt>
-                      <dd className="text-[13px] leading-6 text-foreground">
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-4 text-[13px] leading-6 text-muted-foreground">
-                  Trusted Globally. Building the Future with Excellence. Since
-                  2010.
-                </p>
-              </Card>
-
-              <Card
-                role="article"
-                className="surface ring-0 gap-0 p-6 sm:p-7"
-              >
-                <h2 className="type-h3 text-primary">
-                  Other contacts
-                </h2>
-                <div className="mt-4 space-y-2 text-[13px] leading-6 text-foreground">
-                  <p>
-                    <a
-                      href="mailto:info@pritcoglobal.com"
-                      className="font-semibold text-primary hover:text-secondary"
-                    >
-                      info@pritcoglobal.com
-                    </a>
-                  </p>
-                  <p>
-                    <a
-                      href="https://www.pritcoglobal.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-semibold text-primary hover:text-secondary"
-                    >
-                      www.pritcoglobal.com
-                    </a>
-                  </p>
-                  <p>
-                    <a
-                      href="tel:+905528548384"
-                      className="font-semibold text-primary hover:text-secondary"
-                    >
-                      +90 552 854 83 84
-                    </a>
-                  </p>
+      {/* Identification and other contacts */}
+      <section id="identification" aria-labelledby="id-heading" className="scroll-mt-24 border-t border-primary/12 bg-white/70 py-24 sm:py-32">
+        <div className="container-page">
+          <SectionHead id="id-heading" title="Company identification." />
+          <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-12">
+            <dl data-file="children" className="col-span-12 border-t border-primary/15 lg:col-span-8">
+              {identification.map(([label, value]) => (
+                <div key={label} className="grid gap-1 border-b border-primary/15 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                  <dt className="field-label pt-0.5 text-muted-foreground">{label}</dt>
+                  <dd className="text-[17px] leading-[1.6] text-primary">{value}</dd>
                 </div>
-              </Card>
-            </MotionReveal>
+              ))}
+            </dl>
+            <div className="col-span-12 lg:col-span-4">
+              <h3 className="text-[15px] font-semibold text-primary">Other contacts</h3>
+              <ul className="mt-3 border-t border-primary/15">
+                {otherContacts.map((contact) => {
+                  const external = "external" in contact && contact.external;
+                  return (
+                    <li key={contact.label} className="border-b border-primary/15">
+                      <a
+                        href={contact.href}
+                        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                        className="group flex min-h-12 items-center text-[16px] font-semibold text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary"
+                      >
+                        <span className="roll">
+                          <span>{contact.label}</span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="paper-grid section-y">
-          <div className="container-page grid gap-8 lg:grid-cols-2 lg:gap-14">
-            <MotionReveal>
-              <p className="type-eyebrow text-secondary">
-                OTHER LOCATIONS
-              </p>
-              <h2 className="type-h2 mt-3">
-                Enquiries for other locations go to Dubai.
-              </h2>
-              <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
-                PRITCO also works in Turkey, Iraq, Saudi Arabia, China, Japan,
-                Korea, Canada and Pakistan. Project work is currently
-                concentrated in Iraq (Karbala and Basrah), Saudi Arabia
-                (Jafurah) and Abu Dhabi, as listed in the clients section.
-              </p>
-              <Link
-                href="/clients"
-                className="link-arrow mt-5"
-              >
-                View clients and project locations
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </MotionReveal>
-            <MotionReveal>
-              <p className="type-eyebrow text-secondary">
-                OTHER LOCATIONS PRITCO WORKS IN
-              </p>
-              <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {workLocations.map((location) => (
-                  <li
-                    key={location}
-                    className="surface ring-0 px-3 py-3 text-center text-[13px] font-semibold text-foreground"
-                  >
+      {/* Other locations */}
+      <section id="locations" aria-labelledby="locations-heading" className="scroll-mt-24 bg-navy-deep py-24 text-white sm:py-32">
+        <div className="container-page">
+          <SectionHead id="locations-heading" tone="navy" title="Enquiries for other locations go to Dubai.">
+            <p>
+              Project work is currently concentrated in Iraq (Karbala and Basrah),
+              Saudi Arabia (Jafurah) and Abu Dhabi.
+            </p>
+          </SectionHead>
+          <div className="mt-14 grid grid-cols-12 gap-x-6">
+            <div className="col-span-12">
+              <p className="field-label text-white/65">PRITCO also works in</p>
+              <ul data-file="children" className="mt-4 flex flex-wrap gap-x-[0.45em] font-(family-name:--font-display) text-[clamp(2rem,4.6vw,4rem)] leading-[1.1] font-semibold tracking-[-0.03em] [font-stretch:108%]">
+                {locations.map((location, i) => (
+                  <li key={location}>
                     {location}
+                    {i < locations.length - 1 && <span aria-hidden="true" className="text-secondary">,</span>}
                   </li>
                 ))}
               </ul>
-            </MotionReveal>
+            </div>
           </div>
-        </section>
-      </main>
-    </HomeAnimations>
+        </div>
+      </section>
+    </main>
   );
 }

@@ -45,40 +45,37 @@ export default function ClientsPage() {
       {/* Order evidence and government */}
       <section aria-labelledby="evidence-heading" className="py-24 sm:py-32">
         <div className="container-page">
-          <SectionHead id="evidence-heading" title="A pipe order, and government supply." />
-          <div className="mt-14 grid grid-cols-12 gap-x-6">
-            <ul className="col-span-12 border-t border-primary/15">
-              <li className="grid gap-x-6 gap-y-3 border-b border-primary/15 py-8 sm:grid-cols-[1fr_auto] sm:items-center">
-                <div>
-                  <p className="field-label text-secondary">Pipe supply</p>
-                  <p className="type-row mt-1 text-primary">Teega Kapal International Sdn. Bhd.</p>
-                  <p className="mt-2 text-[16px] leading-[1.6] text-muted-foreground">Purchase order dated 04/04/2024 for pipe supply.</p>
-                </div>
-                <Link href="/documents#orders" className="justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:justify-self-end">
+          <SectionHead id="evidence-heading" align="center" title="A pipe order, and government supply." />
+          <ul className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
+            <li>
+              <Link href="/documents#orders" className="group flex h-full flex-col rounded-[4px] bg-white p-7 shadow-[0_18px_40px_-30px_rgb(11_37_83/0.45)] ring-1 ring-primary/10 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_50px_-28px_rgb(11_37_83/0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:p-9">
+                <span className="text-[14px] font-semibold text-secondary">Pipe supply</span>
+                <span className="type-row mt-2 text-primary">Teega Kapal International Sdn. Bhd.</span>
+                <span className="mt-3 text-[16px] leading-[1.6] text-muted-foreground">
+                  Purchase order dated 04/04/2024 for A672 Gr.C65 pipe in sizes 18,
+                  24 and 26, with test certificates on delivery.
+                </span>
+                <span className="mt-auto flex items-center justify-between gap-4 pt-8">
                   <Stamp>PO No. 2024-0404202400005</Stamp>
-                </Link>
-              </li>
-              <li className="border-b border-primary/15">
-                <Link
-                  href="/services#defence-supply"
-                  className="group grid gap-x-6 gap-y-3 py-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:grid-cols-[1fr_auto] sm:items-center"
-                >
-                  <div>
-                    <p className="field-label text-secondary">Government</p>
-                    <p className="type-row mt-1 text-primary">
-                      <span className="roll">
-                        <span>Ministry of Defense</span>
-                      </span>
-                    </p>
-                    <p className="mt-2 text-[16px] leading-[1.6] text-muted-foreground">Defence-related material supply.</p>
-                  </div>
-                  <span className="flex size-11 items-center justify-center rounded-full border border-primary/20 text-primary transition-[background-color,color,border-color,rotate] duration-500 group-hover:rotate-45 group-hover:border-secondary group-hover:bg-secondary group-hover:text-white">
-                    <ArrowUpRight aria-hidden="true" className="size-5" />
-                  </span>
-                </Link>
-              </li>
-            </ul>
-          </div>
+                  <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-primary transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/services#defence-supply" className="group flex h-full flex-col rounded-[4px] bg-white p-7 shadow-[0_18px_40px_-30px_rgb(11_37_83/0.45)] ring-1 ring-primary/10 transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_50px_-28px_rgb(11_37_83/0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:p-9">
+                <span className="text-[14px] font-semibold text-secondary">Government</span>
+                <span className="type-row mt-2 text-primary">Ministry of Defense</span>
+                <span className="mt-3 text-[16px] leading-[1.6] text-muted-foreground">
+                  Defence-related material supply: cameras, radar systems, C4ISR
+                  equipment and drones.
+                </span>
+                <span className="mt-auto flex items-center justify-between gap-4 pt-8">
+                  <span className="text-[15px] font-semibold text-primary">Defence supply</span>
+                  <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-primary transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 

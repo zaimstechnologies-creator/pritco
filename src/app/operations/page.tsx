@@ -135,25 +135,29 @@ export default function OperationsPage() {
       {/* The plant */}
       <section id="plant" aria-labelledby="plant-heading" className="scroll-mt-24 py-24 sm:py-32">
         <div className="container-page">
-          <SectionHead id="plant-heading" title="Production, testing and dispatch from one base." />
-          <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-10">
-            <dl data-file="children" className="col-span-12 border-t border-primary/15 lg:col-span-7">
-              {plantFacts.map(([label, value]) => (
-                <div key={label} className="border-b border-primary/15 py-6">
-                  <dt className="field-label text-secondary">{label}</dt>
-                  <dd className="mt-2 text-[17px] leading-[1.6] text-primary">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="col-span-12 grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              <figure className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-primary">
-                <Image src={batchPlant} alt="ELKON batch plant in the Basrah project corridor in Iraq" fill placeholder="blur" quality={90} sizes="(max-width: 1023px) 50vw, 30vw" className="object-cover" />
-              </figure>
-              <figure className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-primary">
-                <Image src={batchPlantClose} alt="Close view of the batch plant structure and silos" fill placeholder="blur" sizes="(max-width: 1023px) 50vw, 30vw" className="object-cover" />
-              </figure>
-            </div>
+          <SectionHead id="plant-heading" align="center" title="Production, testing and dispatch from one base.">
+            <p>
+              Production, quality checks and dispatch run from the same base,
+              with maintenance and site support on site. Testing records form
+              part of the delivery documentation.
+            </p>
+          </SectionHead>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2">
+            <figure className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-primary">
+              <Image src={batchPlant} alt="ELKON batch plant in the Basrah project corridor in Iraq" fill placeholder="blur" quality={90} sizes="(max-width: 639px) 100vw, 50vw" className="object-cover" />
+            </figure>
+            <figure className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-primary">
+              <Image src={batchPlantClose} alt="Close view of the batch plant structure and silos" fill placeholder="blur" sizes="(max-width: 639px) 100vw, 50vw" className="object-cover" />
+            </figure>
           </div>
+          <dl data-file="children" className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {plantFacts.map(([label, value]) => (
+              <div key={label} className="sheet border-t-2 border-secondary p-6">
+                <dt className="text-[15px] font-semibold text-primary">{label}</dt>
+                <dd className="mt-2 text-[15px] leading-[1.6] text-muted-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

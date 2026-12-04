@@ -56,7 +56,7 @@ export default function ServicesPage() {
       {/* Terms of supply */}
       <section aria-labelledby="terms-heading" className="pt-24 sm:pt-32">
         <div className="container-page">
-          <SectionHead id="terms-heading" title="Terms of supply.">
+          <SectionHead id="terms-heading" align="center" title="Terms of supply.">
             <p>
               Supply and services are provided against written contracts and
               purchase orders, with a stated specification, a delivery point and
@@ -81,67 +81,66 @@ export default function ServicesPage() {
             </p>
           </SectionHead>
 
-          <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-12">
-            {/* Order line, set like the purchase order itself */}
-            <div className="col-span-12 lg:col-span-5">
-              <div data-file className="sheet p-7 sm:p-9">
-                <p className="field-label border-b border-primary/12 pb-4 text-muted-foreground">
-                  As stated on the Teega Kapal pipe order
-                </p>
-                <dl className="divide-y divide-primary/10">
-                  {[
-                    ["Item", "Pipe, B36.10M, BE, A672 Gr.C65, CL.12, EFW"],
-                    ["Sizes", "18, 24 and 26"],
-                    ["Unit", "Metre"],
-                    ["Terms", "Ship via sea, F.O.B. China, DDP"],
-                  ].map(([term, value]) => (
-                    <div key={term} className="grid grid-cols-[5rem_1fr] gap-4 py-3.5">
-                      <dt className="field-label pt-0.5 text-muted-foreground">{term}</dt>
-                      <dd className="text-[16px] leading-6 font-medium text-primary">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <div className="mt-6 flex justify-end">
-                  <Stamp>Test certificates on delivery</Stamp>
-                </div>
+          <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-2">
+            {/* The order line, set like the purchase order itself */}
+            <div data-file className="sheet flex flex-col p-7 sm:p-9">
+              <p className="border-b border-primary/12 pb-4 text-[14px] font-semibold text-muted-foreground">
+                As stated on the Teega Kapal pipe order
+              </p>
+              <dl className="divide-y divide-primary/10">
+                {[
+                  ["Item", "Pipe, B36.10M, BE, A672 Gr.C65, CL.12, EFW"],
+                  ["Sizes", "18, 24 and 26"],
+                  ["Unit", "Metre"],
+                  ["Terms", "Ship via sea, F.O.B. China, DDP"],
+                ].map(([term, value]) => (
+                  <div key={term} className="grid grid-cols-[5rem_1fr] gap-4 py-4">
+                    <dt className="pt-0.5 text-[14px] text-muted-foreground">{term}</dt>
+                    <dd className="text-[16px] leading-6 font-medium text-primary">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-6">
+                <Stamp>Test certificates on delivery</Stamp>
               </div>
-              <p className="mt-8 text-[17px] leading-[1.65] text-foreground">
+              <p className="mt-8 text-[16px] leading-[1.65] text-foreground">
                 Material is quoted and supplied against the specification on the
                 client&apos;s order: grade, schedule and standard are stated on
                 the order itself.
               </p>
               <Link
                 href="/documents#orders"
-                className="group mt-6 inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-primary underline decoration-secondary decoration-1 underline-offset-4 hover:decoration-2"
+                className="group mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-[16px] font-semibold text-primary underline decoration-secondary decoration-1 underline-offset-4 hover:decoration-2"
               >
                 View the purchase orders
                 <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
 
-            {/* Two photographs, offset */}
-            <div className="col-span-12 lg:col-span-7">
-              <figure>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-primary">
-                  <Image src={profile10} alt="Large-diameter steel pipes stacked in a storage yard" fill placeholder="blur" sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover" />
-                </div>
-                <figcaption className="field-label mt-3 text-muted-foreground">
-                  Pipe supply is evidenced by the HDGSK JV and Teega Kapal orders. Illustrative photograph; not a PRITCO yard.
-                </figcaption>
-              </figure>
-              <figure className="mt-10 sm:ml-[18%]">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-[4px] bg-primary">
-                  <Image src={profile11} alt="Container ship loading at a port, seen from above" fill placeholder="blur" sizes="(max-width: 1023px) 100vw, 45vw" className="object-cover" />
-                </div>
-                <figcaption className="mt-4">
-                  <span className="type-row block text-[1.35rem] text-primary">Port logistics</span>
-                  <span className="mt-2 block text-[16px] leading-[1.6] text-foreground">
-                    Orders move by sea where the order requires it. The Samsung C&amp;T
-                    order was delivered to Musaffah Port, Abu Dhabi.
-                  </span>
-                  <span className="field-label mt-2 block text-muted-foreground">Illustrative photograph.</span>
-                </figcaption>
-              </figure>
+            {/* Pipe supply photograph, the same height as the order */}
+            <figure className="flex flex-col">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-primary lg:aspect-auto lg:flex-1">
+                <Image src={profile10} alt="Large-diameter steel pipes stacked in a storage yard" fill placeholder="blur" sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+              </div>
+              <figcaption className="mt-3 text-[13px] text-muted-foreground">
+                Pipe supply, as on the HDGSK JV and Teega Kapal orders. Illustrative photograph.
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Port logistics */}
+          <div className="mt-8 grid items-center gap-8 overflow-hidden rounded-[4px] bg-primary text-white lg:grid-cols-2">
+            <div className="relative aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[18rem]">
+              <Image src={profile11} alt="Container ship loading at a port, seen from above" fill placeholder="blur" sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+            </div>
+            <div className="px-7 pb-8 sm:px-10 lg:py-10 lg:pl-0">
+              <h3 className="type-row">Port logistics</h3>
+              <p className="mt-3 max-w-md text-[16px] leading-[1.65] text-white/80">
+                Orders move by sea where the order requires it. The Teega Kapal
+                order states ship via sea, F.O.B. China, DDP; the Samsung C&amp;T
+                order was delivered to Musaffah Port, Abu Dhabi.
+              </p>
+              <p className="mt-3 text-[13px] text-white/55">Illustrative photograph.</p>
             </div>
           </div>
         </div>

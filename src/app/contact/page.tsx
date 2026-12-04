@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import profile02 from "@/components/assets/images/profile/profile-02.jpg";
 import { ChapterOpener } from "@/components/chapter/ChapterOpener";
 import { ContactBoard } from "@/components/chapter/ContactBoard";
@@ -86,20 +87,28 @@ export default function ContactPage() {
       {/* Other locations */}
       <section id="locations" aria-labelledby="locations-heading" className="scroll-mt-24 bg-navy-deep py-24 text-white sm:py-32">
         <div className="container-page">
-          <SectionHead id="locations-heading" tone="navy" title="Enquiries for other locations go to Dubai.">
-            <p>
-              Project work is currently concentrated in Iraq (Karbala and Basrah),
-              Saudi Arabia (Jafurah) and Abu Dhabi.
-            </p>
-          </SectionHead>
-          <div className="mt-14 grid grid-cols-12 gap-x-6">
-            <div className="col-span-12">
-              <p className="field-label text-white/65">PRITCO also works in</p>
-              <ul data-file="children" className="mt-4 flex flex-wrap gap-x-[0.45em] font-(family-name:--font-display) text-[clamp(2rem,4.6vw,4rem)] leading-[1.1] font-semibold tracking-[-0.03em] [font-stretch:108%]">
-                {locations.map((location, i) => (
-                  <li key={location}>
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <SectionHead id="locations-heading" tone="navy" title="Enquiries for other locations go to Dubai.">
+                <p>
+                  Project work is currently concentrated in Iraq (Karbala and
+                  Basrah), Saudi Arabia (Jafurah) and Abu Dhabi.
+                </p>
+              </SectionHead>
+              <a href="mailto:Info@pgtae.com" className="btn btn-primary mt-10 rounded-[4px]">
+                Email the head office
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+            <div>
+              <h3 className="text-[15px] font-semibold text-white/70">PRITCO also works in</h3>
+              <ul data-file="children" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
+                {locations.map((location) => (
+                  <li
+                    key={location}
+                    className="flex min-h-16 items-center justify-center rounded-[4px] bg-white/[0.06] px-4 text-center text-[17px] font-semibold ring-1 ring-white/12 transition-colors duration-300 hover:bg-secondary hover:ring-secondary"
+                  >
                     {location}
-                    {i < locations.length - 1 && <span aria-hidden="true" className="text-secondary">,</span>}
                   </li>
                 ))}
               </ul>

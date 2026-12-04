@@ -12,9 +12,9 @@ import { CompanyLogoCarousel } from "@/components/home/CompanyLogoCarousel";
 
 const facts = [
   ["2010", "Established in Dubai"],
-  ["3", "Countries with project work: UAE, Iraq, Saudi Arabia"],
+  ["3", "Countries of project work"],
   ["24", "Fleet units, all BOC approved"],
-  ["4", "Purchase orders reproduced in full"],
+  ["4", "Purchase orders on record"],
 ] as const;
 
 const sectors = [
@@ -125,18 +125,16 @@ export default function Home() {
       </section>
       {/* Key facts */}
       <section aria-label="PRITCO at a glance" className="bg-white">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
+        <dl className="container-page grid grid-cols-2 lg:grid-cols-4">
           {facts.map(([value, label], index) => (
             <div
               key={label}
-              className={`flex flex-col-reverse px-5 py-7 sm:px-8 sm:py-9 ${
-                index % 2 === 0 ? "border-r border-border" : ""
-              } ${index < 2 ? "border-b border-border lg:border-b-0" : ""} ${
-                index === 1 ? "lg:border-r" : ""
-              }`}
+              className={`flex flex-col justify-center py-8 sm:py-10 ${index % 2 ? "border-l border-border pl-6 sm:pl-8" : "pr-6"} ${
+                index < 2 ? "border-b border-border lg:border-b-0" : ""
+              } ${index === 2 ? "lg:border-l lg:pl-8" : ""}`}
             >
-              <dt className="mt-1.5 text-sm leading-5 text-muted-foreground">{label}</dt>
-              <dd className="font-(family-name:--font-display) text-[clamp(1.9rem,3vw,2.6rem)] leading-none font-semibold tracking-[-.02em] text-primary">
+              <dt className="order-2 mt-2 text-[15px] leading-5 text-muted-foreground">{label}</dt>
+              <dd className="order-1 font-(family-name:--font-display) text-[clamp(2rem,3vw,2.75rem)] leading-none font-semibold tracking-[-.02em] text-primary">
                 {value}
               </dd>
             </div>
@@ -201,8 +199,8 @@ export default function Home() {
 
       {/* Concrete operation */}
       <section aria-labelledby="plant-heading" className="bg-navy-deep py-24 text-white sm:py-32">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-primary">
+        <div className="container-page grid items-stretch gap-12 lg:grid-cols-2 lg:gap-16">
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-primary lg:aspect-auto lg:h-full lg:min-h-[30rem]">
             <Image
               src={batchPlant}
               alt="PRITCO batch plant in the Basrah project corridor, with cement silos, the mixing tower and conveyor"
@@ -212,7 +210,7 @@ export default function Home() {
               className="object-cover"
             />
           </figure>
-          <div>
+          <div className="flex flex-col justify-center">
             <SectionHead id="plant-heading" tone="navy" title="Our own batch plant in Basrah.">
               <p>
                 Concrete leaves the plant and reaches the pour in under five
@@ -228,7 +226,7 @@ export default function Home() {
                 </div>
               ))}
             </dl>
-            <Link href="/operations" className="btn btn-primary mt-10 rounded-[4px]">
+            <Link href="/operations" className="btn btn-primary mt-10 w-fit rounded-[4px]">
               Concrete and fleet details
               <ArrowUpRight aria-hidden="true" />
             </Link>

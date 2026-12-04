@@ -3,6 +3,7 @@ import { ChapterOpener, type Fact } from "@/components/chapter/ChapterOpener";
 import { PageMotion } from "@/components/chapter/PageMotion";
 import { SectionHead } from "@/components/chapter/parts";
 import { DocumentGrid } from "@/components/documents/DocumentGrid";
+import profile11 from "@/components/assets/images/profile/profile-11.jpg";
 import appendixA from "@/components/assets/images/documents/appendix-a.jpg";
 import appendixB from "@/components/assets/images/documents/appendix-b.jpg";
 import appendixC from "@/components/assets/images/documents/appendix-c.jpg";
@@ -278,10 +279,9 @@ export default function DocumentsPage() {
       <ChapterOpener
         title="Purchase orders and registration certificates."
         lead="Four purchase orders from project clients, the documents behind one of them, and PRITCO's UAE registration certificates. Select any document to see it full size with its details."
-        image={appendixG}
-        imageAlt="In-Country Value certificate No. 142886 issued to Prioritize General Trading L.L.C, showing an ICV score of 29.13%"
-        imageFit="contain"
-        caption="Prices and some contact details are blurred in the originals and remain blurred here."
+        image={profile11}
+        imageAlt="Container ship loading at a port, seen from above"
+        caption="Illustrative photograph. Prices and some contact details are blurred in the document copies."
         links={[
           { label: "Purchase orders", href: "#orders" },
           { label: "Certificates", href: "#certificates" },

@@ -121,11 +121,11 @@ export function ConcreteProductionSection() {
   return (
     <section
       id="concrete"
-      className="scroll-mt-24 py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 section-y"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:items-start lg:gap-14 lg:px-12">
+      <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
         <MotionReveal>
-          <Card className="gap-0 rounded-none border border-[#d6d2c8] bg-[#0c1b2e] p-0">
+          <Card className="gap-0 overflow-hidden rounded-xl bg-navy-deep p-0 ring-0">
             <figure className="relative min-h-75 sm:min-h-105">
               <Image
                 src={batchPlant}
@@ -140,41 +140,41 @@ export function ConcreteProductionSection() {
         </MotionReveal>
 
         <MotionReveal>
-          <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+          <p className="type-eyebrow text-secondary">
             CONCRETE PRODUCTION - IRAQ
           </p>
-          <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
+          <h2 className="type-h2 mt-3">
             PRITCO batch plant, Basrah.
           </h2>
-          <p className="mt-5 text-[15px] leading-7 text-[#20314a]">
+          <p className="mt-5 text-[15px] leading-7 text-foreground">
             PRITCO operates its own batch plant in the Basrah project corridor
             in Iraq. The plant is 2.9 km from the project site it serves, a
             transit time of under five minutes.
           </p>
-          <p className="mt-4 text-[15px] leading-7 text-[#20314a]">
+          <p className="mt-4 text-[15px] leading-7 text-foreground">
             The short distance matters in practice. Concrete leaves the plant
             and reaches the pour in under five minutes, which helps preserve
             workability and keeps pours continuous. The route is a direct
             heavy-haul route used by 32-ton mixer trucks, cement bulkers and
             material suppliers.
           </p>
-          <p className="mt-4 text-[15px] leading-7 text-[#20314a]">
+          <p className="mt-4 text-[15px] leading-7 text-foreground">
             Production, quality checks and dispatch are run from the same base,
             with maintenance and site support on site. Concrete is supplied to
             approved technical standards, and the testing records form part of
             the delivery documentation.
           </p>
-          <Card className="mt-7 gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0">
-            <dl className="divide-y divide-[#d6d2c8]">
+          <Card className="surface ring-0 mt-7 gap-0 p-0">
+            <dl className="divide-y divide-border">
               {operationFacts.map(({ label, value }) => (
                 <div
                   key={label}
                   className="grid gap-1 px-4 py-4 sm:grid-cols-[150px_1fr] sm:gap-5"
                 >
-                  <dt className="text-[12px] font-semibold text-[#0b2553]">
+                  <dt className="text-[13px] font-semibold text-primary">
                     {label}
                   </dt>
-                  <dd className="text-[13px] leading-6 text-[#20314a]">
+                  <dd className="text-[13px] leading-6 text-foreground">
                     {value}
                   </dd>
                 </div>
@@ -189,26 +189,26 @@ export function ConcreteProductionSection() {
 
 export function FleetRegisterSection() {
   return (
-    <section id="fleet" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <MotionReveal className="flex flex-col justify-between gap-5 border-b border-[#d6d2c8] pb-7 sm:flex-row sm:items-end">
+    <section id="fleet" className="scroll-mt-24 section-y">
+      <div className="container-page">
+        <MotionReveal className="flex flex-col justify-between gap-5 border-b border-border pb-7 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+            <p className="type-eyebrow text-secondary">
               FLEET AND EQUIPMENT
             </p>
-            <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
+            <h2 className="type-h2 mt-3">
               Fleet register
             </h2>
           </div>
-          <p className="text-sm font-semibold text-[#0b2553]">
+          <p className="text-sm font-semibold text-primary">
             24 units · Every listed unit is BOC Approved
           </p>
         </MotionReveal>
 
-        <Card className="mt-7 gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0">
+        <Card className="surface ring-0 mt-7 gap-0 p-0">
           <div className="overflow-x-auto">
             <table className="w-full min-w-190 border-collapse text-left text-[13px]">
-            <thead className="bg-[#0c1b2e] text-white">
+            <thead className="bg-navy-deep text-white">
               <tr>
                 {[
                   "No.",
@@ -232,21 +232,21 @@ export function FleetRegisterSection() {
               {fleet.map((unit) => (
                 <tr
                   key={unit.number}
-                  className="border-t border-[#e4e1d9] odd:bg-[#FAF8FD]"
+                  className="border-t border-border odd:bg-background"
                 >
                   <th
                     scope="row"
-                    className="px-4 py-3 font-semibold text-[#0b2553]"
+                    className="px-4 py-3 font-semibold text-primary"
                   >
                     {unit.number}
                   </th>
-                  <td className="px-4 py-3 text-[#20314a]">{unit.category}</td>
-                  <td className="px-4 py-3 text-[#20314a]">{unit.make}</td>
-                  <td className="px-4 py-3 text-[#20314a]">
+                  <td className="px-4 py-3 text-foreground">{unit.category}</td>
+                  <td className="px-4 py-3 text-foreground">{unit.make}</td>
+                  <td className="px-4 py-3 text-foreground">
                     {unit.capacity}
                   </td>
-                  <td className="px-4 py-3 text-[#20314a]">{unit.year}</td>
-                  <td className="px-4 py-3 font-semibold text-[#0b2553]">
+                  <td className="px-4 py-3 text-foreground">{unit.year}</td>
+                  <td className="px-4 py-3 font-semibold text-primary">
                     Yes
                   </td>
                 </tr>
@@ -255,7 +255,7 @@ export function FleetRegisterSection() {
             </table>
           </div>
         </Card>
-        <p className="mt-4 text-xs leading-5 text-[#62645f]">
+        <p className="mt-4 text-xs leading-5 text-muted-foreground">
           The register lists six concrete pumps, 16 Mercedes-Benz mixer trucks
           of 10 m³ capacity, and two water tankers.
         </p>

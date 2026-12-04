@@ -74,8 +74,8 @@ const projectRegions = [
 export default function ClientsPage() {
   return (
     <HomeAnimations>
-      <main className="paper-grid bg-[#FAF8FD] text-[#122033]">
-        <section className="relative isolate overflow-hidden bg-[#09182b] text-white">
+      <main className="paper-grid text-primary">
+        <section className="relative isolate overflow-hidden bg-navy-deep text-white">
           <Image
             src={profile03}
             alt="Illustrative refinery photograph representing the types of projects listed in the company profile; not a PRITCO site"
@@ -84,15 +84,15 @@ export default function ClientsPage() {
             sizes="100vw"
             className="object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-linear-to-r from-[#09182b]/95 via-[#09182b]/80 to-[#09182b]/50" />
-          <MotionReveal className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-            <p className="text-[11px] font-semibold tracking-[.16em] text-[#ffb4a9]">
+          <div className="absolute inset-0 bg-linear-to-r from-navy-deep/95 via-navy-deep/80 to-navy-deep/50" />
+          <MotionReveal className="container-page relative section-y">
+            <p className="type-eyebrow text-red-soft">
               CLIENTS
             </p>
-            <h1 className="mt-4 max-w-4xl font-(family-name:--font-radio-canada) text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-semibold tracking-[-.05em]">
+            <h1 className="type-display mt-4 max-w-4xl">
               Clients and project locations.
             </h1>
-            <p className="mt-5 max-w-3xl text-[16px] leading-7 text-white/80 sm:text-[17px]">
+            <p className="type-lead mt-5 max-w-3xl text-white/80">
               Four of these client relationships are evidenced by the purchase
               orders reproduced in the appendix: HDGSK JV in Karbala, Hyundai
               E&amp;C at Jafurah, Samsung C&amp;T in Abu Dhabi, and Teega Kapal
@@ -101,48 +101,48 @@ export default function ClientsPage() {
           </MotionReveal>
         </section>
 
-        <section className="py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <section className="section-y">
+          <div className="container-page">
             <MotionReveal className="mb-7">
-              <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+              <p className="type-eyebrow text-secondary">
                 PROJECT LIST
               </p>
-              <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
+              <h2 className="type-h2 mt-3">
                 Companies and locations listed in the profile.
               </h2>
             </MotionReveal>
-            <Card className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0">
-              <div className="hidden grid-cols-[1.3fr_1fr] bg-[#0c1b2e] px-5 py-4 text-[10px] font-bold tracking-[.12em] text-white uppercase sm:grid">
+            <Card className="surface ring-0 gap-0 p-0">
+              <div className="hidden grid-cols-[1.3fr_1fr] bg-navy-deep px-5 py-4 text-[10px] font-bold tracking-[.12em] text-white uppercase sm:grid">
                 <span>Company name</span>
                 <span>Location / project</span>
               </div>
               {clients.map(({ company, location }) => (
                 <div
                   key={company}
-                  className="grid gap-1 border-t border-[#e4e1d9] px-5 py-4 first:border-t-0 sm:grid-cols-[1.3fr_1fr] sm:gap-4 sm:py-5"
+                  className="grid gap-1 border-t border-border px-5 py-4 first:border-t-0 sm:grid-cols-[1.3fr_1fr] sm:gap-4 sm:py-5"
                 >
-                  <p className="text-[14px] leading-6 font-semibold text-[#243552]">
+                  <p className="text-[15px] leading-7 font-semibold text-primary">
                     {company}
                   </p>
-                  <p className="text-[13px] leading-6 text-[#62645f]">
+                  <p className="text-[13px] leading-6 text-muted-foreground">
                     {location}
                   </p>
                 </div>
               ))}
             </Card>
-            <p className="mt-4 text-xs leading-5 text-[#62645f]">
+            <p className="mt-4 text-xs leading-5 text-muted-foreground">
               The refinery image is illustrative; it is not a PRITCO site.
             </p>
           </div>
         </section>
 
-        <section className="paper-grid border-t border-[#d6d2c8] bg-white py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <section className="paper-grid section-y">
+          <div className="container-page">
             <MotionReveal>
-              <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+              <p className="type-eyebrow text-secondary">
                 WHERE THE WORK IS
               </p>
-              <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
+              <h2 className="type-h2 mt-3">
                 Projects across the region.
               </h2>
             </MotionReveal>
@@ -151,12 +151,12 @@ export default function ClientsPage() {
                 <Card
                   role="article"
                   key={title}
-                  className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-5 sm:p-7"
+                  className="surface ring-0 gap-0 p-5 sm:p-7"
                 >
-                  <h3 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#0b2553]">
+                  <h3 className="type-h3 text-primary">
                     {title}
                   </h3>
-                  <p className="mt-3 text-[14px] leading-6 text-[#20314a]">
+                  <p className="mt-3 text-[15px] leading-7 text-foreground">
                     {text}
                   </p>
                 </Card>

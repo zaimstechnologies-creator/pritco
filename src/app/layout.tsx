@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
-import { Alata, Radio_Canada_Big } from "next/font/google";
+import { Archivo, IBM_Plex_Sans } from "next/font/google";
 import { PritcoFooter } from "@/components/Footer/Footer";
 import { PritcoHeader } from "@/components/Header/NavigationBar";
 import { CursorGlow } from "@/components/ui/CursorGlow";
 import "./globals.css";
 
-const radioCanada = Radio_Canada_Big({
-  variable: "--font-radio-canada",
+// Headings: Archivo, a sturdy engineering grotesque.
+const displayFont = Archivo({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
+  display: "swap",
 });
 
-const alata = Alata({
-  variable: "--font-alata",
+// Body and interface text: IBM Plex Sans, clear at small sizes with even figures.
+const bodyFont = IBM_Plex_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -27,9 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${radioCanada.variable} ${alata.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full min-w-0 flex flex-col bg-[#FAF8FD] font-(family-name:--font-alata) text-[#1B1B1F] antialiased">
+      <body className="min-h-full min-w-0 flex flex-col paper-grid font-(family-name:--font-body) text-foreground antialiased">
         <PritcoHeader />
         {children}
         <CursorGlow />

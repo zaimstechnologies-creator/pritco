@@ -1,85 +1,99 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import batchPlant from "@/components/assets/images/projects/batch-plant-close.jpg";
-import tankConstruction from "@/components/assets/images/projects/tank-construction-workers.jpg";
-import tankAerial from "@/components/assets/images/projects/tank-roof-aerial.jpg";
+import { MotionReveal } from "@/components/home/HomeAnimations";
+import batchPlant from "@/components/assets/images/projects/batch-plant-overview.jpg";
 
-const photos = [
-  {
-    image: batchPlant,
-    category: "CONCRETE PRODUCTION - IRAQ",
-    title: "PRITCO batch plant, Basrah",
-    alt: "ELKON batch plant in the Basrah project corridor in Iraq.",
-  },
-  {
-    image: tankConstruction,
-    category: "CONSTRUCTION & CIVIL WORKS",
-    title: "Industrial tank construction",
-    alt: "Storage tank under construction, with workers assembling the tank roof.",
-  },
-  {
-    image: tankAerial,
-    category: "CONSTRUCTION & CIVIL WORKS",
-    title: "Tank roof assembly",
-    alt: "Storage tanks under construction, viewed from above.",
-  },
+const plantFacts = [
+  ["2.9 km", "Plant to project site"],
+  ["Under 5 min", "Transit to the pour"],
+  ["ELKON", "PLC/SCADA control"],
+  ["On-site lab", "Strength-age testing"],
 ] as const;
 
+const fleet = [
+  ["6", "Concrete pumps", "Boom reach up to 62 m"],
+  ["16", "Mixer trucks", "Mercedes-Benz, 10 m3 each"],
+  ["2", "Water tankers", "20 and 21.5 tonnes"],
+] as const;
+
+/** Home page feature on PRITCO's own concrete operation in Basrah.
+    Two equal columns: photo with plant facts under it, and text with the fleet. */
 export function HomeProjectPhotos() {
   return (
-    <section className="border-y border-[#d6d2c8] py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b]">
-              PROJECT PHOTOS
-            </p>
-            <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.3rem)] leading-[1.04] font-semibold tracking-[-.045em]">
-              Work on the ground.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-6 text-[#62645f]">
-            PRITCO operates its own batch plant in the Basrah project
-            corridor in Iraq. The plant is 2.9 km from the project site it
-            serves, a transit time of under five minutes.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {photos.map(({ image, category, title, alt }) => (
-            <Card
-              role="article"
-              key={image.src}
-              className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0"
-            >
-              <figure className="relative aspect-[4/3] overflow-hidden bg-[#f0eee9]">
-                <Image
-                  src={image}
-                  alt={alt}
-                  fill
-                  quality={90}
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover/card:scale-[1.03]"
-                />
-              </figure>
-              <div className="p-5">
-                <p className="text-[10px] font-bold tracking-[.16em] text-[#b32f2b]">
-                  {category}
-                </p>
-                <h3 className="mt-2 font-(family-name:--font-radio-canada) text-xl font-semibold text-[#122033]">
-                  {title}
-                </h3>
+    <section
+      aria-labelledby="batch-plant-heading"
+      className="section-y"
+    >
+      <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-14">
+        {/* Left: photo, stretched to the height of the text column, then facts */}
+        <MotionReveal className="flex flex-col gap-4">
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted ring-1 ring-border lg:aspect-auto lg:min-h-80 lg:flex-1">
+            <Image
+              src={batchPlant}
+              alt="PRITCO batch plant in the Basrah project corridor, with ELKON cement silos, the mixing tower and conveyor."
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </figure>
+
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {plantFacts.map(([value, label]) => (
+              <div key={value} className="surface flex flex-col px-4 py-3.5">
+                {/* Label first for screen readers, shown under the value */}
+                <dt className="order-2 mt-1 text-[13px] leading-5 text-muted-foreground">{label}</dt>
+                <dd className="order-1 font-(family-name:--font-display) text-lg leading-tight font-semibold text-primary">
+                  {value}
+                </dd>
               </div>
-            </Card>
-          ))}
-        </div>
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/services#project-gallery"
-            className="inline-flex min-h-12 items-center gap-3 bg-[#cf342d] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#b32f2b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cf342d]"
+            ))}
+          </dl>
+        </MotionReveal>
+
+        {/* Right: text, fleet and link */}
+        <div className="flex flex-col justify-center">
+          <h2
+            id="batch-plant-heading"
+            className="type-h2 text-primary"
           >
-            Explore more <ArrowUpRight className="size-4" aria-hidden="true" />
+            Our own batch plant in Basrah
+          </h2>
+          <div aria-hidden="true" className="mt-5 h-1 w-14 bg-secondary" />
+          <p className="type-lead mt-6 text-muted-foreground">
+            PRITCO produces and delivers concrete from its own plant in the Basrah
+            project corridor in Iraq. Concrete leaves the plant and reaches the pour
+            in under five minutes, which helps preserve workability and keeps pours
+            continuous.
+          </p>
+
+          <h3 className="mt-8 text-[15px] font-semibold text-primary">
+            Fleet register: 24 units, all BOC approved
+          </h3>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+            {fleet.map(([count, name, detail]) => (
+              <li
+                key={name}
+                className="surface border-t-2 border-secondary px-4 py-3.5"
+              >
+                <span className="block font-(family-name:--font-display) text-2xl leading-none font-semibold text-primary">
+                  {count}
+                </span>
+                <span className="mt-2 block text-sm font-medium text-foreground">{name}</span>
+                <span className="mt-0.5 block text-[13px] leading-5 text-muted-foreground">
+                  {detail}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href="/services#concrete"
+            className="btn btn-navy mt-8 w-fit"
+          >
+            Concrete and fleet details
+            <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
       </div>

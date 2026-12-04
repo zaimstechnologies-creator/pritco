@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -51,7 +51,7 @@
 :root {
   --background: #faf8fd;
   --foreground: #1b1b1f;
-  --card: #f3f1f4;
+  --card: #fbfbfd;
   --card-foreground: #1b1b1f;
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
@@ -64,7 +64,7 @@
   --accent: #e9e7ec;
   --accent-foreground: #0b2553;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #c5c6d0;
+  --border: #dfe2ea;
   --input: #c5c6d0;
   --ring: #0b2553;
   --chart-1: oklch(0.87 0 0);
@@ -130,19 +130,142 @@
 }
 
 @theme {
-  --font-sans: "Alata", sans-serif;
-  --font-heading: "Radio Canada Big", sans-serif;
+  /* Darker step of the brand navy, for the footer and other deep surfaces. */
+  --color-navy-deep: #061533;
+  /* Light tint of the brand red, readable on navy (labels and icons). */
+  --color-red-soft: #ffb4a9;
+}
+
+/* ------------------------------------------------------------------
+   Design system: one type scale, layout helpers, surfaces and buttons.
+   Every page uses these instead of one-off sizes and colours.
+   ------------------------------------------------------------------ */
+
+/* Page title in each page hero */
+@utility type-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Section heading */
+@utility type-h2 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+/* Card and sub-section heading */
+@utility type-h3 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Small label above a heading */
+@utility type-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Intro paragraph under a heading */
+@utility type-lead {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+/* Page width and side padding, the same on every section */
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Vertical rhythm between sections */
+@utility section-y {
+  padding-block: 3.5rem;
+
+  @media (width >= 40rem) {
+    padding-block: 4rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-block: 5rem;
+  }
+}
+
+/* White card on the light background: soft shadow instead of a border */
+@utility surface {
+  @apply rounded-xl bg-white shadow-[0_1px_2px_rgb(11_37_83/0.05),0_12px_32px_-20px_rgb(11_37_83/0.28)];
+}
+
+/* Buttons: one size, one shape, four colour treatments */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[15px] leading-5 font-semibold transition-[background-color,color,box-shadow,filter] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary;
+
+  & svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+}
+
+@utility btn-primary {
+  @apply bg-secondary text-white hover:brightness-90;
+}
+
+@utility btn-navy {
+  @apply bg-primary text-white hover:brightness-125;
+}
+
+@utility btn-outline {
+  @apply text-primary ring-1 ring-primary/25 ring-inset hover:bg-primary hover:text-white hover:ring-primary;
+}
+
+@utility btn-light {
+  @apply text-white ring-1 ring-white/35 ring-inset hover:bg-white/10 focus-visible:outline-white;
+}
+
+/* Text link with an arrow, underlined in red on hover */
+@utility link-arrow {
+  @apply inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-primary decoration-secondary decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary;
+
+  & svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
 }
 
 body {
-  font-family: var(--font-alata), "Alata", sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-radio-canada), "Radio Canada Big", sans-serif;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
@@ -157,12 +280,16 @@ h4 {
   background-size: 32px 32px;
 }
 
+/* Site-wide light background: a faint navy grid on a cool off-white.
+   Fixed to the viewport so the lines run on unbroken from one section
+   to the next. Used on <body> and every light section. */
 .paper-grid {
-  background-color: #f7f8fc;
+  background-color: #f4f5f9;
   background-image:
-    linear-gradient(rgba(11, 37, 83, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 37, 83, 0.018) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(rgba(11, 37, 83, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 37, 83, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-attachment: fixed;
 }
 
 .site-cursor-glow {
@@ -194,6 +321,33 @@ h4 {
 @media (prefers-reduced-motion: reduce) {
   .site-cursor-glow {
     transition: none;
+  }
+}
+
+/* Client logo strip: two copies of the row slide left by one copy's width,
+   so the loop is seamless. Edges fade into the page. It runs whatever the
+   motion setting; hovering, focusing or the pause button stops it. */
+.logo-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+.logo-marquee-track {
+  animation: logo-marquee 45s linear infinite;
+}
+
+.logo-marquee:hover .logo-marquee-track,
+.logo-marquee:focus-within .logo-marquee-track,
+.logo-marquee[data-paused="true"] .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 

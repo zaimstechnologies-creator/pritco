@@ -28,16 +28,16 @@ const examples = [
 
 export function SupplyLogisticsSection() {
   return (
-    <section className="border-y border-[#d6d2c8] bg-white py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <section className="paper-grid section-y">
+      <div className="container-page">
         <MotionReveal className="max-w-4xl">
-          <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+          <p className="type-eyebrow text-secondary">
             IN PRACTICE OIL &amp; GAS
           </p>
-          <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
+          <h2 className="type-h2 mt-3">
             The plants PRITCO supplies to
           </h2>
-          <p className="mt-4 text-[15px] leading-7 text-[#20314a]">
+          <p className="mt-4 text-[15px] leading-7 text-foreground">
             PRITCO&apos;s oil and gas work is material supply against purchase
             orders: pipes, valves, tools, safety equipment and electrical and
             mechanical components, delivered to the point named on the order
@@ -47,8 +47,8 @@ export function SupplyLogisticsSection() {
           </p>
         </MotionReveal>
 
-        <div className="mt-8 grid overflow-hidden border border-[#d6d2c8] bg-[#f3f1f4] lg:grid-cols-2">
-          <div className="relative min-h-64 bg-[#e8e5de] sm:min-h-80">
+        <div className="surface ring-0 mt-8 grid overflow-hidden lg:grid-cols-2">
+          <div className="relative min-h-64 bg-muted sm:min-h-80">
             <Image
               src={profile04}
               alt="Branded visual created for this profile: a materials warehouse with bundled steel pipe, valves and fittings under a PRITCO banner. It illustrates PRITCO's oil and gas material supply (Service E); it is not a photograph of a PRITCO warehouse."
@@ -58,20 +58,20 @@ export function SupplyLogisticsSection() {
             />
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-            <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+            <p className="type-eyebrow text-secondary">
               IN PRACTICE MATERIAL SUPPLY
             </p>
-            <h3 className="mt-3 font-(family-name:--font-radio-canada) text-2xl font-semibold tracking-[-.03em] text-[#122033] sm:text-3xl">
+            <h3 className="type-h3 mt-3 text-primary sm:text-3xl">
               Pipes, valves and fittings, ready to order
             </h3>
-            <p className="mt-4 text-[14px] leading-7 text-[#20314a]">
+            <p className="mt-4 text-[15px] leading-7 text-foreground">
               Material is quoted and supplied against the specification on the
               client&apos;s order - grade, schedule and standard are stated on
               the order itself, as on the Teega Kapal pipe order in Appendix B
               (A672 Gr.C65 pipe in sizes 18, 24 and 26, with test certificates
               on delivery).
             </p>
-            <p className="mt-4 text-[11px] leading-5 text-[#62645f]">
+            <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
               Branded visual created for this profile: a materials warehouse
               with bundled steel pipe, valves and fittings under a PRITCO
               banner. It illustrates PRITCO&apos;s oil and gas material supply
@@ -81,10 +81,10 @@ export function SupplyLogisticsSection() {
         </div>
 
         <MotionReveal className="mt-12 max-w-4xl">
-          <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+          <p className="type-eyebrow text-secondary">
             IN PRACTICE SUPPLY &amp; LOGISTICS
           </p>
-          <h3 className="mt-3 font-(family-name:--font-radio-canada) text-2xl font-semibold tracking-[-.03em] sm:text-3xl">
+          <h3 className="type-h3 mt-3 sm:text-3xl">
             Pipe supply and port logistics
           </h3>
         </MotionReveal>
@@ -95,9 +95,9 @@ export function SupplyLogisticsSection() {
               <Card
                 role="article"
                 key={title}
-                className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0"
+                className="surface ring-0 gap-0 p-0"
               >
-                <figure className="relative aspect-[16/9] overflow-hidden bg-[#f0eee9]">
+                <figure className="relative aspect-[16/9] overflow-hidden bg-muted">
                   <Image
                     src={image}
                     alt={alt}
@@ -107,13 +107,13 @@ export function SupplyLogisticsSection() {
                   />
                 </figure>
                 <div className="p-5 sm:p-6">
-                  <h3 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#122033]">
+                  <h3 className="type-h3 text-primary">
                     {title}
                   </h3>
-                  <p className="mt-3 text-[13px] leading-6 text-[#20314a]">
+                  <p className="mt-3 text-[13px] leading-6 text-foreground">
                     {description}
                   </p>
-                  <p className="mt-3 text-[11px] leading-5 text-[#62645f]">
+                  <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
                     {credit}
                   </p>
                 </div>
@@ -124,7 +124,7 @@ export function SupplyLogisticsSection() {
 
         <Link
           href="/documents#orders"
-          className="mt-7 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-[#0b2553] underline decoration-[#cf342d] underline-offset-4 transition-colors hover:text-[#b32f2b]"
+          className="link-arrow mt-7"
         >
           View purchase order summaries
           <ArrowUpRight className="size-4" aria-hidden="true" />

@@ -10,7 +10,9 @@ import {
   Droplets,
   Factory,
   Globe2,
+  MapPin,
   PackageCheck,
+  Quote,
   ShieldCheck,
   Truck,
 } from "lucide-react";
@@ -18,8 +20,59 @@ import { HomeAnimations, MotionReveal } from "@/components/home/HomeAnimations";
 import { HomeImageCarousel } from "@/components/home/HomeImageCarousel";
 import { HomeProjectPhotos } from "@/components/home/HomeProjectPhotos";
 import { CompanyLogoCarousel } from "@/components/home/CompanyLogoCarousel";
-import { Card } from "@/components/ui/card";
 import profile01 from "@/components/assets/images/profile/profile-01.jpg";
+
+const facts = [
+  ["2010", "Established in Dubai"],
+  ["3", "Countries with project work: UAE, Iraq, Saudi Arabia"],
+  ["24", "Fleet units, all BOC approved"],
+  ["4", "Purchase orders reproduced in full"],
+] as const;
+
+const principles = [
+  "Supply matched to the specification on the purchase order",
+  "Delivery on the agreed date, to the point named on the order",
+  "Delivery notes, test certificates and a tax invoice as required",
+] as const;
+
+
+const regions = [
+  {
+    name: "Iraq",
+    places: "Karbala and Basrah",
+    text: "Hyundai E&C, Hyundai Engineering, GS E&C and SK E&C in Karbala City, including the Karbala Refinery Project through HDGSK JV. PRITCO's own batch plant and fleet operate in the Basrah area.",
+  },
+  {
+    name: "Saudi Arabia",
+    places: "Jafurah gas development",
+    text: "Hyundai E&C branch on the Jafurah gas development, including the Jafurah Utilities, Sulfur and Interconnecting Systems Package-3 order.",
+  },
+  {
+    name: "United Arab Emirates",
+    places: "Abu Dhabi",
+    text: "Samsung C&T in Mirfa, Trojan General Contracting in Al Dhafra, Jereh Oil & Gas in Buhasa and the South East Project, and China Petroleum Pipeline Engineering in Habshan.",
+  },
+  {
+    name: "Government",
+    places: "Ministry of Defense",
+    text: "Defence-related material supply, including cameras, radar systems, C4ISR equipment and drones.",
+  },
+] as const;
+
+function SectionHeading({ id, title, intro }: { id: string; title: string; intro?: string }) {
+  return (
+    <div className="max-w-2xl">
+      <h2
+        id={id}
+        className="type-h2 text-primary"
+      >
+        {title}
+      </h2>
+      <div aria-hidden="true" className="mt-4 h-1 w-12 bg-secondary" />
+      {intro && <p className="type-lead mt-4 text-muted-foreground">{intro}</p>}
+    </div>
+  );
+}
 
 const sectors = [
   {
@@ -74,12 +127,12 @@ const steps = [
   [
     ClipboardList,
     "Quotation first",
-    "Prices are quoted against the client's specification. The Hyundai E&C order in the appendix, for example, was placed against PRITCO's quotation dated 16 December 2023.",
+    "Prices are quoted against the client's specification. The Hyundai E&C order, for example, was placed against PRITCO's quotation dated 16 December 2023.",
   ],
   [
     PackageCheck,
     "Order in writing",
-    "Work proceeds on a purchase order or contract. Four orders are reproduced in full in the appendix.",
+    "Work proceeds on a purchase order or contract. Four orders are shown in full on the orders and certificates page.",
   ],
   [
     Truck,
@@ -96,7 +149,7 @@ const steps = [
 export default function Home() {
   return (
     <HomeAnimations>
-      <main className="paper-grid overflow-hidden bg-[#FAF8FD] text-[#122033]">
+      <main className="paper-grid overflow-hidden text-[#122033]">
         <section className="relative isolate min-h-155 overflow-hidden bg-[#09182b] text-white sm:min-h-165">
           <Image
             src={profile01}
@@ -113,7 +166,7 @@ export default function Home() {
                 <p className="text-[11px] font-semibold tracking-[.2em] text-[#e7a18d]">
                   PRITCO · SINCE 2010
                 </p>
-                <h1 className="mt-5 font-(family-name:--font-radio-canada) text-[clamp(2.5rem,6vw,4.8rem)] leading-[.95] font-semibold tracking-[-.06em]">
+                <h1 className="mt-5 font-(family-name:--font-display) text-[clamp(2.5rem,6vw,4.8rem)] leading-[.95] font-semibold tracking-[-.06em]">
                   Trusted Globally.
                   <br />
                   Building the Future
@@ -156,152 +209,243 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="paper-grid border-b border-[#d6d2c8] bg-white">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#d6d2c8] px-5 sm:grid-cols-4 sm:divide-y-0 sm:px-8 lg:px-12">
-            {[
-              ["2010", "Established"],
-              ["24", "BOC-approved fleet units"],
-              ["4", "Purchase orders in the appendix"],
-              ["725054", "Dubai licence number"],
-            ].map(([value, label]) => (
-              <div key={label} className="px-4 py-7 sm:px-7">
-                <p className="font-(family-name:--font-radio-canada) text-3xl font-semibold">
+        {/* Key facts */}
+        <section aria-label="PRITCO at a glance" className="bg-white">
+          <dl className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
+            {facts.map(([value, label], index) => (
+              <div
+                key={label}
+                className={`flex flex-col-reverse px-5 py-7 sm:px-8 sm:py-9 ${
+                  index % 2 === 0 ? "border-r border-border" : ""
+                } ${index < 2 ? "border-b border-border lg:border-b-0" : ""} ${
+                  index === 1 ? "lg:border-r" : ""
+                }`}
+              >
+                <dt className="mt-1.5 text-sm leading-5 text-muted-foreground">{label}</dt>
+                <dd className="font-(family-name:--font-display) text-[clamp(1.9rem,3vw,2.6rem)] leading-none font-semibold tracking-[-.02em] text-primary">
                   {value}
-                </p>
-                <p className="mt-2 text-[11px] leading-4 text-[#62645f]">
-                  {label}
-                </p>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
-        <section className="paper-grid bg-[#FAF8FD] text-[#122033]">
-          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-            <MotionReveal className="mx-auto max-w-5xl">
-              <Card
-                role="article"
-                className="gap-0 rounded-none border border-[#d6d2c8] border-t-4 border-t-[#cf342d] bg-[#f3f1f4] p-6 sm:p-9 lg:p-12"
+
+        {/* About PRITCO and the chairman's message */}
+        <section aria-labelledby="about-heading" className="section-y">
+          <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <MotionReveal className="lg:col-span-6">
+              <SectionHeading
+                id="about-heading"
+                title="About PRITCO"
+              />
+              <p className="type-lead mt-6 text-foreground">
+                PRITCO started as a trading operation in Dubai. It now carries out
+                trading and contracting work for project clients in the UAE, Saudi
+                Arabia and Iraq, from refinery and gas work in Iraq to the Jafurah gas
+                development and power and industrial projects in Abu Dhabi.
+              </p>
+              <ul className="mt-7 grid gap-3">
+                {principles.map((item) => (
+                  <li key={item} className="flex gap-3 text-[15px] leading-7 text-foreground">
+                    <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-secondary" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/about"
+                className="btn btn-outline mt-9"
               >
-                <div className="flex items-center gap-3">
-                  <p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b] sm:text-xs">
-                    CHAIRMAN’S MESSAGE
-                  </p>
-                </div>
-                <blockquote className="mt-6 sm:mt-8">
-                  <p className="max-w-4xl font-(family-name:--font-radio-canada) text-[clamp(1.125rem,1.5vw,1.35rem)] leading-8 font-medium text-[#20314a] sm:leading-9">
-                    At Prioritize General Trading LLC, our mission has always
-                    been to deliver comprehensive, high-quality solutions that
-                    elevate industries and communities. What began as a modest
-                    trading operation has transformed into a diversified service
-                    enterprise serving clients across the UAE, Saudi Arabia, and
-                    the wider GCC. Our reputation is built on trust, results,
-                    and relationships. We continue to invest in our people, our
-                    systems, and our service delivery to ensure long-term
-                    partnerships with public and private clients.
+                More about PRITCO
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
+            </MotionReveal>
+
+            <MotionReveal className="lg:col-span-6">
+              <figure className="surface relative overflow-hidden p-7 sm:p-9">
+                <div aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-secondary" />
+                <Quote aria-hidden="true" className="size-7 text-secondary" />
+                <blockquote className="mt-5">
+                  <p className="type-lead text-foreground">
+                    At Prioritize General Trading LLC, our mission has always been to
+                    deliver comprehensive, high-quality solutions that elevate
+                    industries and communities. What began as a modest trading
+                    operation has transformed into a diversified service enterprise
+                    serving clients across the UAE, Saudi Arabia, and the wider GCC.
+                    Our reputation is built on trust, results, and relationships. We
+                    continue to invest in our people, our systems, and our service
+                    delivery to ensure long-term partnerships with public and private
+                    clients.
                   </p>
                 </blockquote>
-                <footer className="mt-8 flex flex-col gap-1 border-t border-[#d6d2c8] pt-5 sm:mt-10 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-                  <div>
-                    <h2 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#122033] sm:text-2xl">
-                      Mr. Hassan
-                    </h2>
-                    <p className="mt-1 text-sm leading-6 text-[#20314a]">
-                      Managing Director
-                    </p>
-                  </div>
-                  <p className="text-sm font-medium leading-6 text-[#0b2553]">
-                    Prioritize General Trading LLC
-                  </p>
-                </footer>
-              </Card>
+                <figcaption className="mt-8 border-t border-border pt-5">
+                  <span className="block font-(family-name:--font-display) text-lg font-semibold text-primary">
+                    Mr. Hassan
+                  </span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">
+                    Managing Director, Prioritize General Trading LLC
+                  </span>
+                </figcaption>
+              </figure>
+
             </MotionReveal>
           </div>
         </section>
-        <section className="paper-grid border-b border-[#d6d2c8] bg-[#FAF8FD] py-14 sm:py-18">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b]">
-              CLIENT LOGOS
-            </p>
-            <h2 className="mt-3 font-(family-name:--font-radio-canada) text-3xl font-semibold tracking-[-.04em]">
-              Client logos
-            </h2>
-            <CompanyLogoCarousel />
-            <p className="mt-4 text-xs leading-5 text-[#62645f]">
-              Logos are reproduced as provided by PRITCO for identification
-              only. Samsung Engineering is a different company from Samsung
-              C&amp;T, whose purchase order is reproduced in Appendix C. View
-              the{" "}
+
+        {/* Sectors */}
+        <section
+          id="capabilities"
+          aria-labelledby="sectors-heading"
+          className="scroll-mt-24 section-y"
+        >
+          <div className="container-page">
+            <MotionReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeading
+                id="sectors-heading"
+                title="Sectors we work in"
+                intro="Each one is work PRITCO carries out itself or supplies against orders."
+              />
               <Link
-                href="/clients"
-                className="font-semibold text-[#0b2553] underline decoration-[#cf342d] underline-offset-2"
+                href="/services"
+                className="link-arrow shrink-0 self-start md:self-auto"
               >
-                client and project list
+                All services
+                <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
-              .
-            </p>
-          </div>
-        </section>
-        <HomeProjectPhotos />
-        <section id="capabilities" className="py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <MotionReveal className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div>
-                <p className="text-[10px] font-bold tracking-[.2em] text-[#b32f2b]">
-                  SECTORS
-                </p>
-                <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.3rem)] leading-[1.04] font-semibold tracking-[-.045em]">
-                  Sectors.
-                </h2>
-              </div>
             </MotionReveal>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {sectors.map(({ title, description, icon: Icon }) => (
-                <Card
-                  role="article"
+                <li
                   key={title}
-                  className="group gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-5 sm:p-6"
+                  className="surface group relative flex flex-col overflow-hidden p-6 transition-shadow duration-300 hover:shadow-[0_20px_40px_-28px_rgb(11_37_83/0.5)]"
                 >
-                  <Icon
-                    className="size-5 text-[#b32f2b]"
+                  <span
                     aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-secondary transition-transform duration-300 group-hover:scale-x-100"
                   />
-                  <h3 className="mt-4 font-(family-name:--font-radio-canada) text-xl font-semibold transition-colors duration-300 group-hover:text-[#b71412] sm:text-2xl">
+                  <span className="inline-flex size-11 items-center justify-center rounded-md bg-primary/6 text-primary transition-colors duration-300 group-hover:bg-secondary group-hover:text-white">
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <h3 className="type-h3 mt-5 text-primary">
                     {title}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-6 text-[#62645f]">
+                  <p className="mt-2 text-[15px] leading-7 text-muted-foreground">
                     {description}
                   </p>
-                </Card>
+                </li>
               ))}
+            </ul>
+          </div>
+        </section>
+
+        <HomeProjectPhotos />
+        <section
+          aria-labelledby="order-process"
+          className="bg-navy-deep text-white section-y"
+        >
+          <div className="container-page">
+            <MotionReveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <h2
+                id="order-process"
+                className="type-h2 lg:col-span-6"
+              >
+                How an order is handled
+              </h2>
+              <p className="max-w-xl text-[15px] leading-7 text-white/70 lg:col-span-6 lg:justify-self-end">
+                Supply has to match the specification in the purchase order, arrive
+                on the agreed date, and come with the paperwork the client asks for.
+                Every order follows the same four steps.
+              </p>
+            </MotionReveal>
+
+            <ol className="mt-12 grid gap-0 lg:mt-16 lg:grid-cols-4 lg:gap-8">
+              {steps.map(([Icon, title, description], index) => {
+                const last = index === steps.length - 1;
+                return (
+                  <li
+                    key={title}
+                    className="relative grid grid-cols-[3rem_1fr] gap-x-5 pb-10 last:pb-0 lg:block lg:pb-0"
+                  >
+                    {/* Connector: vertical rail on mobile, horizontal line on desktop */}
+                    {!last && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-12 bottom-0 left-6 w-px bg-white/20 lg:top-6 lg:right-[-2rem] lg:bottom-auto lg:left-12 lg:h-px lg:w-auto"
+                      />
+                    )}
+                    <span className="relative z-10 flex size-12 items-center justify-center rounded-full border-2 border-secondary bg-navy-deep font-(family-name:--font-display) text-lg font-semibold tabular-nums">
+                      {index + 1}
+                    </span>
+                    <div className="lg:mt-8">
+                      <div className="flex items-center gap-3 pt-2.5 lg:pt-0">
+                        <Icon
+                          className="size-5 shrink-0 text-white/60"
+                          aria-hidden="true"
+                        />
+                        <h3 className="type-h3">
+                          {title}
+                        </h3>
+                      </div>
+                      <p className="mt-3 text-[15px] leading-7 text-white/70">
+                        {description}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+
+            <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-2xl text-[15px] leading-7 text-white/60">
+                The four purchase orders referred to here are reproduced in full,
+                with PRITCO&apos;s quotation and certificates.
+              </p>
+              <Link
+                href="/documents"
+                className="btn btn-light shrink-0"
+              >
+                View orders &amp; certificates
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
-        <section className="bg-[#0c1b2e] py-16 text-white sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <MotionReveal>
-              <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3.3rem)] leading-[1.04] font-semibold tracking-[-.045em]">
-                How an order is handled.
-              </h2>
+        {/* Clients and project locations */}
+        <section aria-labelledby="clients-heading" className="section-y">
+          <div className="container-page">
+            <MotionReveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeading
+                id="clients-heading"
+                title="Where the work is"
+                intro="Project clients in Iraq, Saudi Arabia and the UAE, and defence supply for government."
+              />
+              <Link
+                href="/clients"
+                className="link-arrow shrink-0 self-start md:self-auto"
+              >
+                Clients and project list
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
             </MotionReveal>
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map(([Icon, title, description], index) => (
-                <Card
-                  role="article"
-                  key={title}
-                  className="gap-0 rounded-none border-t border-white/20 bg-[#0c1b2e] p-5 text-white ring-white/15 first:pl-0 lg:border-l lg:first:border-l-0"
-                >
-                  <p className="text-sm tracking-widest text-[#e7a18d]">
-                    0{index + 1}
-                  </p>
-                  <Icon className="mt-7 size-5 text-white/75" />
-                  <h3 className="mt-5 font-(family-name:--font-radio-canada) text-xl font-medium">
-                    {title}
+
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {regions.map(({ name, places, text }) => (
+                <li key={name} className="surface flex flex-col p-6">
+                  <h3 className="type-h3 flex items-center gap-2 text-primary">
+                    <MapPin aria-hidden="true" className="size-4.5 text-secondary" />
+                    {name}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-6 text-white/65">
-                    {description}
+                  <p className="mt-1 text-sm font-medium text-secondary">{places}</p>
+                  <p className="mt-4 border-t border-border pt-4 text-[15px] leading-7 text-muted-foreground">
+                    {text}
                   </p>
-                </Card>
+                </li>
               ))}
+            </ul>
+
+            <div className="mt-16 border-t border-border pt-12">
+              <CompanyLogoCarousel />
             </div>
           </div>
         </section>

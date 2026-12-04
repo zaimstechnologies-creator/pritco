@@ -62,17 +62,17 @@ export function ProjectPhotoGallery() {
   return (
     <section
       id="project-gallery"
-      className="scroll-mt-24 border-y border-[#d6d2c8] bg-white py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 paper-grid section-y"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="container-page">
         <div className="mb-9 max-w-3xl">
-          <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+          <p className="type-eyebrow text-secondary">
             CONSTRUCTION & CIVIL WORKS
           </p>
-          <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
+          <h2 className="type-h2 mt-3">
             Industrial tank construction.
           </h2>
-          <p className="mt-3 text-sm leading-6 text-[#62645f]">
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
             Industrial tank construction is Service F1 in this profile.
           </p>
         </div>
@@ -81,9 +81,9 @@ export function ProjectPhotoGallery() {
             <Card
               role="article"
               key={image.src}
-              className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-0"
+              className="surface ring-0 gap-0 p-0"
             >
-              <figure className="relative aspect-[4/3] overflow-hidden bg-[#f0eee9]">
+              <figure className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <Image
                   src={image}
                   alt={alt}
@@ -93,8 +93,8 @@ export function ProjectPhotoGallery() {
                   className="object-cover transition-transform duration-500 group-hover/card:scale-[1.03]"
                 />
               </figure>
-              <div className="border-t border-[#e4e1d9] p-4">
-                <h3 className="font-(family-name:--font-radio-canada) text-lg font-semibold text-[#122033]">
+              <div className="border-t border-border p-4">
+                <h3 className="type-h3 text-primary">
                   {title}
                 </h3>
               </div>

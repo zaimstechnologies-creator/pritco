@@ -59,7 +59,7 @@ export function HomeImageCarousel() {
           </span>
         </div>
         <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 border-l-2 border-[#e7a18d] p-4">
-          <p className="max-w-50 font-(family-name:--font-radio-canada) text-[19px] leading-tight font-medium text-white">
+          <p className="max-w-50 font-(family-name:--font-display) text-[19px] leading-tight font-medium text-white">
             {slide.title}
           </p>
           <div className="flex items-center gap-2">

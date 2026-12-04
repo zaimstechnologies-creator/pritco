@@ -151,8 +151,8 @@ const defenceCategories = [
 export default function ServicesPage() {
   return (
     <HomeAnimations>
-      <main className="paper-grid bg-[#FAF8FD] text-[#122033]">
-        <section className="relative isolate overflow-hidden bg-[#09182b] text-white">
+      <main className="paper-grid text-primary">
+        <section className="relative isolate overflow-hidden bg-navy-deep text-white">
           <Image
             src={profile04}
             alt="Illustrative PRITCO-branded material warehouse from the company profile"
@@ -161,15 +161,15 @@ export default function ServicesPage() {
             sizes="100vw"
             className="object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-linear-to-r from-[#09182b]/95 via-[#09182b]/80 to-[#09182b]/50" />
-          <MotionReveal className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-            <p className="text-[11px] font-semibold tracking-[.16em] text-[#ffb4a9]">
+          <div className="absolute inset-0 bg-linear-to-r from-navy-deep/95 via-navy-deep/80 to-navy-deep/50" />
+          <MotionReveal className="container-page relative section-y">
+            <p className="type-eyebrow text-red-soft">
               SERVICES
             </p>
-            <h1 className="mt-4 max-w-4xl font-(family-name:--font-radio-canada) text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-semibold tracking-tighter">
+            <h1 className="type-display mt-4 max-w-4xl">
               Services for energy and construction projects.
             </h1>
-            <p className="mt-5 max-w-3xl text-[16px] leading-7 text-white/80 sm:text-[17px]">
+            <p className="type-lead mt-5 max-w-3xl text-white/80">
               Supply and services are provided against written contracts and
               purchase orders. The orders in the appendix show the terms on
               which PRITCO normally works: a stated specification, a delivery
@@ -181,13 +181,13 @@ export default function ServicesPage() {
 
         <div className="paper-grid relative isolate">
           <div className="relative z-10">
-            <section className="py-16 sm:py-20 lg:py-24">
-              <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+            <section className="section-y">
+              <div className="container-page">
                 <MotionReveal className="mb-9 max-w-3xl">
-                  <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+                  <p className="type-eyebrow text-secondary">
                     SERVICE SCOPE
                   </p>
-                  <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
+                  <h2 className="type-h2 mt-3">
                     Trading, contracting and project support.
                   </h2>
                 </MotionReveal>
@@ -196,33 +196,33 @@ export default function ServicesPage() {
                     <MotionReveal key={code}>
                       <Card
                         role="article"
-                        className="h-full gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-6 sm:p-7"
+                        className="surface ring-0 h-full gap-0 p-6 sm:p-7"
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div>
-                            <p className="text-[11px] font-bold tracking-[.14em] text-[#b32f2b]">
+                            <p className="type-eyebrow text-secondary">
                               SERVICE {code}
                             </p>
-                            <h3 className="mt-3 font-(family-name:--font-radio-canada) text-2xl font-semibold tracking-[-.03em]">
+                            <h3 className="type-h3 mt-3">
                               {title}
                             </h3>
                           </div>
                           <Icon
-                            className="mt-1 size-5 shrink-0 text-[#b32f2b]"
+                            className="mt-1 size-5 shrink-0 text-secondary"
                             aria-hidden="true"
                           />
                         </div>
-                        <ul className="mt-5 space-y-2 border-t border-[#e4e1d9] pt-4 text-[14px] leading-6 text-[#20314a]">
+                        <ul className="mt-5 space-y-2 border-t border-border pt-4 text-[15px] leading-7 text-foreground">
                           {services.map((service) => (
                             <li key={service} className="flex gap-2">
-                              <span className="text-[#b32f2b]" aria-hidden="true">
+                              <span className="text-secondary" aria-hidden="true">
                                 •
                               </span>
                               <span>{service}</span>
                             </li>
                           ))}
                         </ul>
-                        <p className="mt-4 text-[13px] leading-6 text-[#62645f]">
+                        <p className="mt-4 text-[13px] leading-6 text-muted-foreground">
                           {summary}
                         </p>
                       </Card>
@@ -240,15 +240,15 @@ export default function ServicesPage() {
 
         <section
           id="defence-supply"
-          className="scroll-mt-24 bg-[#0c1b2e] py-16 text-white sm:py-20 lg:py-24"
+          className="scroll-mt-24 bg-navy-deep text-white section-y"
         >
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div className="container-page">
             <div className="grid gap-8 lg:grid-cols-[1fr_.75fr] lg:items-start">
               <MotionReveal className="max-w-3xl">
-                <p className="text-[11px] font-bold tracking-[.18em] text-[#ffb4a9]">
+                <p className="type-eyebrow text-red-soft">
                   DEFENCE-RELATED MATERIAL SUPPLY
                 </p>
-                <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,3rem)] leading-tight font-semibold tracking-[-.04em]">
+                <h2 className="type-h2 mt-3">
                   Defence-related material supply
                 </h2>
                 <p className="mt-4 text-[15px] leading-7 text-white/75">
@@ -278,13 +278,13 @@ export default function ServicesPage() {
                 <Card
                   role="article"
                   key={title}
-                  className="gap-0 rounded-none border border-white/15 bg-[#0c1b2e] p-5 text-white ring-white/15 sm:p-6"
+                  className="rounded-xl bg-white/[0.04] ring-1 ring-white/10 gap-0 p-5 text-white sm:p-6"
                 >
                   <Icon
-                    className="size-5 text-[#ffb4a9]"
+                    className="size-5 text-red-soft"
                     aria-hidden="true"
                   />
-                  <h3 className="mt-4 font-(family-name:--font-radio-canada) text-xl font-semibold">
+                  <h3 className="type-h3 mt-4">
                     {title}
                   </h3>
                   <p className="mt-2 text-[13px] leading-6 text-white/70">

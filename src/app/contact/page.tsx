@@ -31,16 +31,16 @@ const workLocations = [
 export default function ContactPage() {
   return (
     <HomeAnimations>
-      <main className="paper-grid bg-[#FAF8FD] text-[#122033]">
-        <section className="bg-[#09182b] py-16 text-white sm:py-20 lg:py-24">
-          <MotionReveal className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-            <p className="text-[11px] font-bold tracking-[.16em] text-[#ffb4a9]">
+      <main className="paper-grid text-primary">
+        <section className="bg-navy-deep text-white section-y">
+          <MotionReveal className="container-page">
+            <p className="type-eyebrow text-red-soft">
               CONTACT AND OFFICES
             </p>
-            <h1 className="mt-4 max-w-4xl font-(family-name:--font-radio-canada) text-[clamp(2.5rem,5vw,4.2rem)] leading-[1.02] font-semibold tracking-tighter">
+            <h1 className="type-display mt-4 max-w-4xl">
               Head office: Dubai, United Arab Emirates.
             </h1>
-            <p className="mt-5 max-w-3xl text-[16px] leading-7 text-white/80 sm:text-[17px]">
+            <p className="type-lead mt-5 max-w-3xl text-white/80">
               For material supply, concrete and fleet requirements in Iraq,
               construction and supply projects, manpower, transport,
               procurement, automotive and rental, or defence-related supply,
@@ -49,23 +49,23 @@ export default function ContactPage() {
           </MotionReveal>
         </section>
 
-        <section className="py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[1.2fr_.8fr] lg:gap-12 lg:px-12">
+        <section className="section-y">
+          <div className="container-page grid gap-8 lg:grid-cols-[1.2fr_.8fr] lg:gap-12">
             <MotionReveal>
               <Card
                 role="article"
-                className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-6 sm:p-8"
+                className="surface ring-0 gap-0 p-6 sm:p-8"
               >
-                <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+                <p className="type-eyebrow text-secondary">
                   HEAD OFFICE
                 </p>
-                <h2 className="mt-3 font-(family-name:--font-radio-canada) text-2xl font-semibold sm:text-3xl">
+                <h2 className="type-h3 mt-3 text-primary sm:text-2xl">
                   Dubai, United Arab Emirates
                 </h2>
-                <div className="mt-6 space-y-5 border-t border-[#e4e1d9] pt-5">
-                  <p className="flex items-start gap-3 text-[14px] leading-6 text-[#20314a]">
+                <div className="mt-6 space-y-5 border-t border-border pt-5">
+                  <p className="flex items-start gap-3 text-[15px] leading-7 text-foreground">
                     <MapPin
-                      className="mt-0.5 size-5 shrink-0 text-[#cf342d]"
+                      className="mt-0.5 size-5 shrink-0 text-secondary"
                       aria-hidden="true"
                     />
                     <span>
@@ -74,46 +74,42 @@ export default function ContactPage() {
                     </span>
                   </p>
                   <a
-                    className="flex items-center gap-3 text-[15px] font-semibold text-[#0b2553] transition-colors hover:text-[#b32f2b]"
+                    className="flex items-center gap-3 text-[15px] font-semibold text-primary transition-colors hover:text-secondary"
                     href="tel:+97142940020"
                   >
                     <Phone
-                      className="size-5 shrink-0 text-[#cf342d]"
+                      className="size-5 shrink-0 text-secondary"
                       aria-hidden="true"
                     />
                     +971 4 294 0020
                   </a>
                   <a
-                    className="flex items-center gap-3 text-[15px] font-semibold text-[#0b2553] transition-colors hover:text-[#b32f2b]"
+                    className="flex items-center gap-3 text-[15px] font-semibold text-primary transition-colors hover:text-secondary"
                     href="mailto:Info@pgtae.com"
                   >
                     <Mail
-                      className="size-5 shrink-0 text-[#cf342d]"
+                      className="size-5 shrink-0 text-secondary"
                       aria-hidden="true"
                     />
                     Info@pgtae.com
                   </a>
                   <a
-                    className="flex items-center gap-3 text-[14px] font-semibold text-[#0b2553] transition-colors hover:text-[#b32f2b]"
+                    className="flex items-center gap-3 text-[15px] font-semibold text-primary transition-colors hover:text-secondary"
                     href="https://www.pgtae.com"
                     target="_blank"
                     rel="noreferrer"
                   >
                     <ArrowUpRight
-                      className="size-5 shrink-0 text-[#cf342d]"
+                      className="size-5 shrink-0 text-secondary"
                       aria-hidden="true"
                     />
                     www.pgtae.com
                   </a>
                 </div>
-                <div className="mt-7 border-t border-[#e4e1d9] pt-5">
-                  <p className="text-[12px] leading-6 text-[#62645f]">
-                    For a priced quotation, please include the specification,
-                    quantity, delivery location and required date.
-                  </p>
+                <div className="mt-7 border-t border-border pt-5">
                   <a
                     href="mailto:Info@pgtae.com?subject=Quotation%20request"
-                    className="mt-4 inline-flex min-h-12 items-center gap-3 bg-[#cf342d] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#b32f2b]"
+                    className="btn btn-primary"
                   >
                     Email head office <ArrowUpRight className="size-4" />
                   </a>
@@ -124,27 +120,27 @@ export default function ContactPage() {
             <MotionReveal className="space-y-5">
               <Card
                 role="article"
-                className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-6 sm:p-7"
+                className="surface ring-0 gap-0 p-6 sm:p-7"
               >
-                <h2 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#0b2553]">
+                <h2 className="type-h3 text-primary">
                   Company identification
                 </h2>
-                <dl className="mt-4 divide-y divide-[#e4e1d9] border-y border-[#e4e1d9]">
+                <dl className="mt-4 divide-y divide-border border-y border-border">
                   {companyDetails.map(([label, value]) => (
                     <div
                       key={label}
                       className="grid gap-1 py-3 sm:grid-cols-[120px_1fr] sm:gap-4"
                     >
-                      <dt className="text-[12px] font-semibold text-[#0b2553]">
+                      <dt className="text-[13px] font-semibold text-primary">
                         {label}
                       </dt>
-                      <dd className="text-[13px] leading-6 text-[#20314a]">
+                      <dd className="text-[13px] leading-6 text-foreground">
                         {value}
                       </dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-4 text-[12px] leading-6 text-[#62645f]">
+                <p className="mt-4 text-[13px] leading-6 text-muted-foreground">
                   Trusted Globally. Building the Future with Excellence. Since
                   2010.
                 </p>
@@ -152,16 +148,16 @@ export default function ContactPage() {
 
               <Card
                 role="article"
-                className="gap-0 rounded-none border border-[#d6d2c8] bg-[#f3f1f4] p-6 sm:p-7"
+                className="surface ring-0 gap-0 p-6 sm:p-7"
               >
-                <h2 className="font-(family-name:--font-radio-canada) text-xl font-semibold text-[#0b2553]">
+                <h2 className="type-h3 text-primary">
                   Other contacts
                 </h2>
-                <div className="mt-4 space-y-2 text-[13px] leading-6 text-[#20314a]">
+                <div className="mt-4 space-y-2 text-[13px] leading-6 text-foreground">
                   <p>
                     <a
                       href="mailto:info@pritcoglobal.com"
-                      className="font-semibold text-[#0b2553] hover:text-[#b32f2b]"
+                      className="font-semibold text-primary hover:text-secondary"
                     >
                       info@pritcoglobal.com
                     </a>
@@ -171,7 +167,7 @@ export default function ContactPage() {
                       href="https://www.pritcoglobal.com"
                       target="_blank"
                       rel="noreferrer"
-                      className="font-semibold text-[#0b2553] hover:text-[#b32f2b]"
+                      className="font-semibold text-primary hover:text-secondary"
                     >
                       www.pritcoglobal.com
                     </a>
@@ -179,7 +175,7 @@ export default function ContactPage() {
                   <p>
                     <a
                       href="tel:+905528548384"
-                      className="font-semibold text-[#0b2553] hover:text-[#b32f2b]"
+                      className="font-semibold text-primary hover:text-secondary"
                     >
                       +90 552 854 83 84
                     </a>
@@ -190,16 +186,16 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="paper-grid border-t border-[#d6d2c8] bg-white py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12">
+        <section className="paper-grid section-y">
+          <div className="container-page grid gap-8 lg:grid-cols-2 lg:gap-14">
             <MotionReveal>
-              <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+              <p className="type-eyebrow text-secondary">
                 OTHER LOCATIONS
               </p>
-              <h2 className="mt-3 font-(family-name:--font-radio-canada) text-[clamp(2rem,4vw,2.75rem)] leading-tight font-semibold tracking-[-.04em]">
+              <h2 className="type-h2 mt-3">
                 Enquiries for other locations go to Dubai.
               </h2>
-              <p className="mt-4 text-[14px] leading-6 text-[#62645f]">
+              <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
                 PRITCO also works in Turkey, Iraq, Saudi Arabia, China, Japan,
                 Korea, Canada and Pakistan. Project work is currently
                 concentrated in Iraq (Karbala and Basrah), Saudi Arabia
@@ -207,21 +203,21 @@ export default function ContactPage() {
               </p>
               <Link
                 href="/clients"
-                className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#0b2553] underline decoration-[#cf342d] underline-offset-4 transition-colors hover:text-[#b32f2b]"
+                className="link-arrow mt-5"
               >
                 View clients and project locations
                 <ArrowUpRight className="size-4" />
               </Link>
             </MotionReveal>
             <MotionReveal>
-              <p className="text-[11px] font-bold tracking-[.18em] text-[#b32f2b]">
+              <p className="type-eyebrow text-secondary">
                 OTHER LOCATIONS PRITCO WORKS IN
               </p>
               <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {workLocations.map((location) => (
                   <li
                     key={location}
-                    className="border border-[#d6d2c8] bg-[#FAF8FD] px-3 py-3 text-center text-[12px] font-semibold text-[#20314a]"
+                    className="surface ring-0 px-3 py-3 text-center text-[13px] font-semibold text-foreground"
                   >
                     {location}
                   </li>
